@@ -90,8 +90,9 @@ a { color:inherit; }
 .roster summary { cursor:pointer; color:var(--c); font-weight:700; }
 #roster { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; }
 #roster button { text-align:center; padding:7px 0; border:0; border-radius:8px; background:#f1eced; color:var(--mute); font:inherit; font-size:13.5px; cursor:pointer; }
-#roster button.sel { outline:2px solid var(--c); }
+#roster button.picked { outline:2px solid var(--c); color:var(--c); font-weight:800; }
 #roster button.on { background:#e3f3e8; color:#138a3e; font-weight:700; }
+.pcard[hidden] { display:none; }
 .pcard { margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border-radius:10px; padding:10px 14px; font-size:15px; }
 .pcard b { font-weight:800; }
 .pcard a { display:inline-flex; align-items:center; height:38px; padding:0 14px; border-radius:19px; background:var(--c); color:#fff; font-weight:800; text-decoration:none; white-space:nowrap; }
@@ -230,7 +231,7 @@ a { color:inherit; }
     <div class="count"><b id="cnt">0</b><span>/ <i id="tot">19</i>명 탑승</span></div>
    </div>
    <p class="hint" id="hint">본인 이름을 선택한 뒤 버스에 탑승하면 버튼을 눌러 주시기 바랍니다.</p>
-   <details class="roster"><summary>탑승 현황 명단 보기</summary><div id="roster"></div><div id="pcard" class="pcard" hidden></div><p class="hint" style="margin-top:8px">이름을 누르면 연락처가 표시됩니다.</p></details>
+   <details class="roster"><summary>탑승 현황 명단 보기</summary><p class="hint" style="margin-top:8px">이름을 누르면 연락처와 전화 걸기 버튼이 표시됩니다.</p><div id="pcard" class="pcard" hidden></div><div id="roster"></div></details>
   </div>
 
   <div class="notice">버스 위치 확인이 어려운 경우 기사님께 연락하시기 바랍니다. <a class="tel" href="tel:01035982797">☎ 010-3598-2797</a></div>
@@ -525,7 +526,7 @@ var CHECKIN_API = '/api/checkin';
     roster.innerHTML = '';
     NAMES.forEach(function (n) {
       var s = document.createElement('button'); s.type = 'button'; s.textContent = n;
-      s.className = (list.indexOf(n) >= 0 ? 'on' : '') + (n === picked ? ' sel' : '');
+      s.className = (list.indexOf(n) >= 0 ? 'on' : '') + (n === picked ? ' picked' : '');
       s.addEventListener('click', function () { showPhone(n); });
       roster.appendChild(s);
     });
@@ -541,6 +542,7 @@ var CHECKIN_API = '/api/checkin';
       pcard.appendChild(b);
       if (num) { var a = document.createElement('a'); a.href = 'tel:' + num.replace(/[^0-9]/g, ''); a.textContent = '전화 걸기'; pcard.appendChild(a); }
       pcard.hidden = false;
+      try { pcard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     }
     if (phones) return paint();
     pcard.hidden = false; pcard.textContent = '연락처를 불러오는 중입니다.';
