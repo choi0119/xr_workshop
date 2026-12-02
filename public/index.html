@@ -102,6 +102,11 @@ a { color:inherit; }
 .admin label { display:flex; flex-direction:column; gap:4px; margin-top:8px; color:var(--sub); }
 .admin input { height:40px; border:1px solid #d9cfd0; border-radius:8px; padding:0 10px; font:inherit; font-size:16px; }
 .admin button { margin-top:10px; height:40px; padding:0 18px; border:0; border-radius:8px; background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.btn.kakao { background:#FEE500; color:#191919; }
+.btn.naver { background:#03C75A; color:#fff; }
+.maprow { margin-top:12px; }
+.maprow span { display:block; font-size:13.5px; font-weight:700; color:var(--sub); }
+.maprow .btns { margin-top:6px; }
 .cap { font-size:12.5px; color:var(--mute); margin-top:6px; }
 .time { display:inline-block; background:var(--c); color:#fff; font-weight:700; font-size:14px; border-radius:6px; padding:2px 9px; margin-right:8px; }
 .stitle { font-size:18px; font-weight:800; }
@@ -188,7 +193,7 @@ a { color:inherit; }
     <span class="pin blue" style="left:82.5%;top:14.1%"></span><span class="plabel blue" style="left:82.5%;top:14.1%">부산역</span>
     <span class="pin" style="left:14.4%;top:71.8%"></span><span class="plabel" style="left:14.4%;top:71.8%">4번 출구</span>
    </div>
-   <div class="btns"><a class="btn g" href="https://map.kakao.com/link/search/부산역 4번출구" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+   <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/부산역 4번출구" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/부산역 4번출구" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div>
   </div>
   <div class="box">
    <div><span class="time">15:00</span><span class="stitle">부서별 워크숍 종료 후 집결</span></div>
@@ -239,7 +244,7 @@ a { color:inherit; }
    <div class="menuimg"><img src="img/menu_lunch1.jpg" alt="불끈낙지스페셜 메뉴 사진" loading="lazy"></div>
   </div>
   <div class="map"><a href="img/map_lunch1.png" target="_blank" rel="noopener"><img src="img/map_lunch1.png" alt="불끈낙지보쌈 개금점 약도" loading="lazy"></a><span class="pin" style="left:30.5%;top:50.3%"></span></div>
-  <div class="btns" style="margin-top:0"><a class="btn g" href="https://map.kakao.com/link/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+  <div class="btns" style="margin-top:0"><a class="btn kakao" href="https://map.kakao.com/link/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -281,10 +286,7 @@ a { color:inherit; }
     <span class="pin blue" style="left:11.1%;top:80.5%"></span><span class="plabel blue start up" style="left:3%;top:80.5%">불끈낙지</span>
     <span class="pin green" style="left:71.8%;top:27.9%"></span><span class="plabel green right" style="left:71.8%;top:27.9%">1번 출구</span>
    </div>
-   <div class="btns">
-    <a class="btn g" href="https://map.kakao.com/link/search/르하임스터디카페 개금점" target="_blank" rel="noopener">르하임스터디카페</a>
-    <a class="btn g" href="https://map.kakao.com/link/search/모임공간 틈만나면 개금" target="_blank" rel="noopener">모임공간 틈만나면</a>
-   </div>
+   <div class="maprow"><span>르하임스터디카페</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div></div><div class="maprow"><span>모임공간 틈만나면</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div></div>
   </div>
   <div class="notice">워크숍 종료 후 <b>15:00 개금역 1번 출구</b>에서 버스에 탑승하시기 바랍니다.</div>
  </div>
@@ -334,7 +336,7 @@ a { color:inherit; }
     <dt>전화</dt><dd><a class="tel" href="tel:0516103000">051-610-3000</a></dd>
     <dt>위치</dt><dd>부산 도시철도 2호선 해운대역 인근</dd>
    </dl>
-   <div class="btns"><a class="btn g" href="https://map.kakao.com/link/search/라마다앙코르바이윈덤 부산해운대" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+   <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/라마다앙코르바이윈덤 부산해운대" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/라마다앙코르바이윈덤 부산해운대" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div>
   </div>
   <div class="box">
    <dl class="kv" style="row-gap:13px">
@@ -370,7 +372,7 @@ a { color:inherit; }
     <li>해운대역을 지나 7번 출구 쪽으로 건너기</li>
     <li>해운대플랫폼 옆길을 따라 북쪽으로 직진 후 도착</li>
    </ol>
-   <div class="btns"><a class="btn g" href="https://map.kakao.com/link/search/해운대박선장" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+   <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/해운대박선장" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/해운대박선장" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div>
   </div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
@@ -393,7 +395,7 @@ a { color:inherit; }
   <div class="box">
    <div class="lbl">가는 길</div>
    <p class="txt">호텔(오른쪽 위 출발)에서 지도의 파란 경로를 따라 남서쪽 방향으로 직진하면 식당(왼쪽 아래 도착)에 도착합니다.</p>
-   <div class="btns"><a class="btn g" href="https://map.kakao.com/link/search/속씨원한대구탕 해운대" target="_blank" rel="noopener">카카오맵에서 보기</a></div>
+   <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/속씨원한대구탕 해운대" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/속씨원한대구탕 해운대" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>네이버 지도</a></div>
   </div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
@@ -484,6 +486,7 @@ fetch('/api/settings').then(function (r) { return r.json(); }).then(function (j)
 var CHECKIN_API = '/api/checkin';
 (function () {
   var NAMES = ['나홍석','곽승우','최동석','이은택','이선영','주봉환','권혁민','기노귀','김민찬','장이구','임세원','최민석','이은숙','권나윤','배혜진','윤현주','김경희','이혜승','황미옥'];
+  NAMES = NAMES.slice().sort(function (a, b) { return a.localeCompare(b, 'ko'); });
   var box = document.getElementById('checkin'); if (!box) return;
   var sel = document.getElementById('me'), btn = document.getElementById('board');
   var cnt = document.getElementById('cnt'), tot = document.getElementById('tot');
