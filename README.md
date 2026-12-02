@@ -17,3 +17,6 @@
 1. 최초 1회: Cloudflare 대시보드 > kcu-workshop > Settings > Variables and secrets > Add
    Type: Secret, Name: ADMIN_PIN, Value: 원하는 숫자 PIN
 2. 페이지 03(부서별 워크숍 장소) > '관리자: 입실 비밀번호 입력'에서 PIN과 비밀번호 입력 후 저장
+
+## 자동 배포
+이 저장소의 main 브랜치에 커밋하면 Cloudflare Workers Builds가 자동으로 `npx wrangler deploy`를 실행합니다.
