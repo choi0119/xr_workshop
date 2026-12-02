@@ -54,6 +54,14 @@ async function settings(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/phones') {
+      try {
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS phones (name TEXT PRIMARY KEY, phone TEXT)').run();
+        const { results } = await env.DB.prepare('SELECT name, phone FROM phones').all();
+        const phones = {}; for (const r of results) phones[r.name] = r.phone;
+        return json({ ok: true, phones });
+      } catch (e) { return json({ ok: false, phones: {} }, 500); }
+    }
     if (url.pathname === '/api/settings') {
       try { return await settings(request, env); }
       catch (e) { return json({ ok: false, error: '서버 오류' }, 500); }

@@ -89,8 +89,12 @@ a { color:inherit; }
 .roster { margin-top:12px; font-size:14px; }
 .roster summary { cursor:pointer; color:var(--c); font-weight:700; }
 #roster { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px; }
-#roster span { text-align:center; padding:7px 0; border-radius:8px; background:#f1eced; color:var(--mute); font-size:13.5px; }
-#roster span.on { background:#e3f3e8; color:#138a3e; font-weight:700; }
+#roster button { text-align:center; padding:7px 0; border:0; border-radius:8px; background:#f1eced; color:var(--mute); font:inherit; font-size:13.5px; cursor:pointer; }
+#roster button.sel { outline:2px solid var(--c); }
+#roster button.on { background:#e3f3e8; color:#138a3e; font-weight:700; }
+.pcard { margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border-radius:10px; padding:10px 14px; font-size:15px; }
+.pcard b { font-weight:800; }
+.pcard a { display:inline-flex; align-items:center; height:38px; padding:0 14px; border-radius:19px; background:var(--c); color:#fff; font-weight:800; text-decoration:none; white-space:nowrap; }
 .toc a .hot { font-style:normal; font-size:12.5px; font-weight:800; color:#d11a2a; margin-left:8px; white-space:nowrap; }
 .alert { display:block; text-decoration:none; background:#d11a2a; color:#fff; border-radius:14px; padding:15px 18px; box-shadow:0 2px 8px rgba(209,26,42,.25); }
 .alert b { display:block; font-size:16.5px; line-height:1.45; }
@@ -226,7 +230,7 @@ a { color:inherit; }
     <div class="count"><b id="cnt">0</b><span>/ <i id="tot">19</i>명 탑승</span></div>
    </div>
    <p class="hint" id="hint">본인 이름을 선택한 뒤 버스에 탑승하면 버튼을 눌러 주시기 바랍니다.</p>
-   <details class="roster"><summary>탑승 현황 명단 보기</summary><div id="roster"></div></details>
+   <details class="roster"><summary>탑승 현황 명단 보기</summary><div id="roster"></div><div id="pcard" class="pcard" hidden></div><p class="hint" style="margin-top:8px">이름을 누르면 연락처가 표시됩니다.</p></details>
   </div>
 
   <div class="notice">버스 위치 확인이 어려운 경우 기사님께 연락하시기 바랍니다. <a class="tel" href="tel:01035982797">☎ 010-3598-2797</a></div>
@@ -519,7 +523,30 @@ var CHECKIN_API = '/api/checkin';
     btn.className = 'boardbtn' + (on ? ' done' : '');
     btn.textContent = on ? '탑승 완료됨 ✓ (취소하려면 누르기)' : '탑승 완료';
     roster.innerHTML = '';
-    NAMES.forEach(function (n) { var s = document.createElement('span'); s.textContent = n; if (list.indexOf(n) >= 0) s.className = 'on'; roster.appendChild(s); });
+    NAMES.forEach(function (n) {
+      var s = document.createElement('button'); s.type = 'button'; s.textContent = n;
+      s.className = (list.indexOf(n) >= 0 ? 'on' : '') + (n === picked ? ' sel' : '');
+      s.addEventListener('click', function () { showPhone(n); });
+      roster.appendChild(s);
+    });
+  }
+  var phones = null, picked = '', pcard = document.getElementById('pcard');
+  function showPhone(n) {
+    picked = (picked === n) ? '' : n; render();
+    if (!picked) { pcard.hidden = true; return; }
+    function paint() {
+      var num = phones && phones[n];
+      pcard.innerHTML = '';
+      var b = document.createElement('b'); b.textContent = n + (num ? '  ' + num : '  연락처 없음');
+      pcard.appendChild(b);
+      if (num) { var a = document.createElement('a'); a.href = 'tel:' + num.replace(/[^0-9]/g, ''); a.textContent = '전화 걸기'; pcard.appendChild(a); }
+      pcard.hidden = false;
+    }
+    if (phones) return paint();
+    pcard.hidden = false; pcard.textContent = '연락처를 불러오는 중입니다.';
+    fetch('/api/phones').then(function (r) { return r.json(); })
+      .then(function (j) { phones = (j && j.phones) || {}; paint(); })
+      .catch(function () { pcard.textContent = '연락처를 불러오지 못했습니다.'; });
   }
   function msg(t, err) { hint.textContent = t; hint.className = 'hint' + (err ? ' err' : ''); }
   function local() { try { return JSON.parse(ls('kcu_local') || 'null') || { busan: [], gaegeum: [], arte: [] }; } catch (e) { return { busan: [], gaegeum: [], arte: [] }; } }
