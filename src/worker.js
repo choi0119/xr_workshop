@@ -1,0 +1,67 @@
+// 워크숍 안내 페이지 + 버스 탑승 체크 API (Cloudflare Workers + D1)
+const STAGES = ['busan', 'gaegeum', 'arte'];
+const NAMES = ['나홍석','곽승우','최동석','이은택','이선영','주봉환','권혁민','기노귀','김민찬','장이구','임세원','최민석','이은숙','권나윤','배혜진','윤현주','김경희','이혜승','황미옥'];
+
+const json = (obj, status = 200) =>
+  new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+
+async function ensureTable(db) {
+  await db.prepare(
+    'CREATE TABLE IF NOT EXISTS checkin (stage TEXT NOT NULL, name TEXT NOT NULL, boarded INTEGER NOT NULL DEFAULT 0, updated TEXT, PRIMARY KEY (stage, name))'
+  ).run();
+}
+
+async function state(db) {
+  const st = { busan: [], gaegeum: [], arte: [] };
+  const { results } = await db.prepare('SELECT stage, name FROM checkin WHERE boarded = 1 ORDER BY updated').all();
+  for (const r of results) if (st[r.stage]) st[r.stage].push(r.name);
+  return st;
+}
+
+async function checkin(url, env) {
+  const db = env.DB;
+  await ensureTable(db);
+  const p = url.searchParams;
+  if (p.get('action') === 'set') {
+    const stage = p.get('stage'), name = p.get('name'), on = p.get('on') === '1' ? 1 : 0;
+    if (!STAGES.includes(stage) || !NAMES.includes(name)) return json({ ok: false, error: 'bad request' }, 400);
+    await db.prepare(
+      "INSERT INTO checkin (stage, name, boarded, updated) VALUES (?1, ?2, ?3, datetime('now','+9 hours')) " +
+      'ON CONFLICT(stage, name) DO UPDATE SET boarded = excluded.boarded, updated = excluded.updated'
+    ).bind(stage, name, on).run();
+  }
+  return json({ ok: true, state: await state(db) });
+}
+
+async function settings(request, env) {
+  const db = env.DB;
+  await db.prepare('CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)').run();
+  if (request.method === 'POST') {
+    if (!env.ADMIN_PIN) return json({ ok: false, error: '관리자 PIN이 설정되지 않았습니다.' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return json({ ok: false, error: '잘못된 요청입니다.' }, 400); }
+    if (String(body.pin || '') !== String(env.ADMIN_PIN)) return json({ ok: false, error: '관리자 PIN이 일치하지 않습니다.' }, 403);
+    const teum = String(body.teum || '').slice(0, 20);
+    await db.prepare('INSERT INTO settings (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind('pw_teum', teum).run();
+  }
+  const row = await db.prepare('SELECT v FROM settings WHERE k = ?1').bind('pw_teum').first();
+  return json({ ok: true, passwords: { teum: row ? row.v : '' } });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/settings') {
+      try { return await settings(request, env); }
+      catch (e) { return json({ ok: false, error: '서버 오류' }, 500); }
+    }
+    if (url.pathname === '/api/checkin') {
+      try { return await checkin(url, env); }
+      catch (e) { return json({ ok: false, error: 'server error' }, 500); }
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

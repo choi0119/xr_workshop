@@ -1,0 +1,17 @@
+{
+  "name": "kcu-workshop",
+  "account_id": "cd8cb0c47b2ef0bd36f0ae4b650c6e5b",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "workshop-checkin",
+      "database_id": "2dfae858-8af7-462d-ac85-0142ea84357a"
+    }
+  ],
+  "routes": [
+    { "pattern": "xrworkshop.glenn.kr", "custom_domain": true }
+  ]
+}
