@@ -647,7 +647,7 @@ var CHECKIN_API = '/api/checkin';
   function load() {
     if (!CHECKIN_API) { state = local(); render(); msg('테스트 모드: 집계 서버가 연결되지 않아 이 기기에서만 저장됩니다.', true); return; }
     fetch(CHECKIN_API + '?action=list').then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.ok) { state = j.state; render(); } })
+      .then(function (j) { if (j && j.ok) { if (sig(j.state) !== sig(state)) boost(); state = j.state; render(); } })
       .catch(function () { msg('탑승 현황을 불러오지 못했습니다. 잠시 후 다시 시도해 주시기 바랍니다.', true); });
   }
   function toggle() {
@@ -661,7 +661,7 @@ var CHECKIN_API = '/api/checkin';
     }
     var q = '?action=set&stage=' + stage + '&name=' + encodeURIComponent(me) + '&on=' + (on ? 1 : 0);
     fetch(CHECKIN_API + q).then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.ok) { state = j.state; render(); msg(on ? me + '님 탑승 완료로 기록되었습니다.' : me + '님 탑승 체크를 취소했습니다.'); } else { throw 0; } })
+      .then(function (j) { if (j && j.ok) { boost(); state = j.state; render(); msg(on ? me + '님 탑승 완료로 기록되었습니다.' : me + '님 탑승 체크를 취소했습니다.'); } else { throw 0; } })
       .catch(function () { render(); msg('기록하지 못했습니다. 네트워크 상태를 확인한 뒤 다시 눌러 주시기 바랍니다.', true); });
   }
   stageBtns.forEach(function (b) { b.addEventListener('click', function () { stage = b.getAttribute('data-stage'); ls('kcu_stage', stage); render(); }); });
@@ -670,7 +670,19 @@ var CHECKIN_API = '/api/checkin';
   var go = document.getElementById('gocheck');
   if (go) go.addEventListener('click', function (e) { e.preventDefault(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   render(); load();
-  setInterval(function () { if (!document.hidden && CHECKIN_API) load(); }, 15000);
+  /* 갱신 주기: 평소 15초, 탑승 체크 변동이 생기면 그 뒤 10분간 5초 */
+  var fastUntil = 0, timer = null;
+  function sig(st) { return JSON.stringify(st || {}); }
+  function boost() { fastUntil = Date.now() + 10 * 60 * 1000; }
+  function schedule() {
+    clearTimeout(timer);
+    var ms = Date.now() < fastUntil ? 5000 : 15000;
+    timer = setTimeout(function () { if (!document.hidden && CHECKIN_API) load(); schedule(); }, ms);
+  }
+  schedule();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && CHECKIN_API) { load(); schedule(); } });
+  var rosterBox = box.querySelector('details.roster');
+  if (rosterBox) rosterBox.addEventListener('toggle', function () { if (rosterBox.open && CHECKIN_API) load(); });
 })();
 </script>
 </body>
