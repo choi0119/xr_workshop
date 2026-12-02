@@ -113,6 +113,23 @@ a { color:inherit; }
 .maprow { margin-top:12px; }
 .maprow span { display:block; font-size:13.5px; font-weight:700; color:var(--sub); }
 .maprow .btns { margin-top:6px; }
+.cnotice { background:#d11a2a; color:#fff; border-radius:12px; padding:12px 16px; font-size:14.5px; line-height:1.5; }
+.cnotice[hidden] { display:none; }
+.cnotice b { display:block; font-size:12.5px; opacity:.9; margin-bottom:2px; }
+.admbtn-wrap { display:flex; justify-content:flex-end; margin-top:-4px; }
+.admbtn { width:28px; height:28px; padding:5px; border:0; background:transparent; color:#cbbfc1; cursor:pointer; opacity:.6; }
+.admbtn svg { width:100%; height:100%; }
+.adm { position:fixed; inset:0; z-index:50; background:rgba(20,10,12,.55); display:flex; justify-content:center; overflow-y:auto; }
+.adm[hidden] { display:none; }
+.adm-in { background:#fff; width:100%; max-width:520px; min-height:100%; padding:20px 18px 40px; }
+.adm-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.adm-head h2 { font-size:20px; font-weight:800; color:var(--c); }
+.adm-head button { width:36px; height:36px; border:0; background:var(--bg); border-radius:18px; font-size:16px; cursor:pointer; }
+.asec { margin-top:18px; padding-top:12px; border-top:1px solid #eee; font-size:14px; font-weight:800; color:var(--c); }
+.asec small { font-weight:500; color:var(--mute); margin-left:6px; font-size:12px; }
+.af { display:flex; flex-direction:column; gap:4px; margin-top:8px; font-size:13px; color:var(--sub); }
+.af input, .af textarea { border:1px solid #d9cfd0; border-radius:8px; padding:9px 10px; font:inherit; font-size:16px; color:var(--ink); }
+.admsave { margin-top:18px; width:100%; height:48px; border:0; border-radius:10px; background:var(--c); color:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; }
 .cap { font-size:12.5px; color:var(--mute); margin-top:6px; }
 .time { display:inline-block; background:var(--c); color:#fff; font-weight:700; font-size:14px; border-radius:6px; padding:2px 9px; margin-right:8px; }
 .stitle { font-size:18px; font-weight:800; }
@@ -167,6 +184,7 @@ a { color:inherit; }
   <div class="d">2026. 12. 3.(목) ~ 12. 4.(금) · 부산</div>
  </div>
  <div class="body">
+  <div class="cnotice" id="cnotice" hidden><b>일정 변경 안내</b><span id="cnoticeText"></span></div>
   <nav class="toc" aria-label="목차">
    <a href="#s1"><span>01</span>버스 탑승 안내<em class="hot">버스 탑승 후 탑승완료 체크</em><i>›</i></a>
    <a href="#s2"><span>02</span>12. 3.(목) 중식 안내<i>›</i></a>
@@ -176,6 +194,7 @@ a { color:inherit; }
    <a href="#s6"><span>06</span>12. 3.(목) 석식 안내<i>›</i></a>
    <a href="#s7"><span>07</span>12. 4.(금) 중식 안내<i>›</i></a>
   </nav>
+  <div class="admbtn-wrap"><button type="button" id="admOpen" class="admbtn" aria-label="관리자 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="swipe">좌우로 넘기거나 목차를 눌러 확인하시기 바랍니다.</div>
   <div class="box"><div class="lbl">비상 연락</div><div class="kv"><dt>기획팀</dt><dd>최동석 <a class="tel" href="tel:01036865210">010-3686-5210</a></dd></div></div>
  </div>
@@ -196,7 +215,7 @@ a { color:inherit; }
    </dl>
   </div>
   <div class="box">
-   <div><span class="time">11:40</span><span class="stitle">부산역 집결</span></div>
+   <div><span class="time"><span data-s="bus1">11:40</span></span><span class="stitle">부산역 집결</span></div>
    <p class="txt" style="margin:6px 0 10px">KTX 하차 후 <b>부산역 광장 좌측 4번 출구</b>(도시철도 1호선 방면)에서 탑승</p>
    <div class="map"><a href="img/map_busan.png" target="_blank" rel="noopener"><img src="img/map_busan.png" alt="부산역과 4번 출구 위치 약도"></a>
     <span class="pin blue" style="left:82.5%;top:14.1%"></span><span class="plabel blue" style="left:82.5%;top:14.1%">부산역</span>
@@ -205,23 +224,23 @@ a { color:inherit; }
    <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/부산역 4번출구" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/부산역 4번출구" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div>
   </div>
   <div class="box">
-   <div><span class="time">15:00</span><span class="stitle">부서별 워크숍 종료 후 집결</span></div>
+   <div><span class="time"><span data-s="bus2">15:00</span></span><span class="stitle">부서별 워크숍 종료 후 집결</span></div>
    <p class="txt" style="margin:6px 0 10px">미디어제작팀·입학홍보팀, 콘텐츠개발팀은 <b>개금역 1번 출구</b>에서 탑승</p>
    <div class="map"><a href="img/map_gaegeum1.png" target="_blank" rel="noopener"><img src="img/map_gaegeum1.png" alt="개금역 1번 출구 위치 약도"></a>
     <span class="pin" style="left:45.4%;top:45.3%"></span><span class="plabel" style="left:45.4%;top:45.3%">1번 출구</span>
    </div>
   </div>
   <div class="box">
-   <div><span class="time">17:10</span><span class="stitle">아르떼뮤지엄 부산 관람 후 탑승</span></div>
-   <p class="txt" style="margin-top:6px">관람 후 <b>17:10까지</b> 하차했던 장소에서 버스에 탑승하시기 바랍니다. (숙소로 이동)</p>
+   <div><span class="time"><span data-s="bus3">17:10</span></span><span class="stitle">아르떼뮤지엄 부산 관람 후 탑승</span></div>
+   <p class="txt" style="margin-top:6px">관람 후 <b><span data-s="bus3">17:10</span>까지</b> 하차했던 장소에서 버스에 탑승하시기 바랍니다. (숙소로 이동)</p>
   </div>
 
   <div class="box chk" id="checkin">
    <div class="lbl">탑승 완료 체크</div>
    <div class="stages" role="tablist">
-    <button type="button" data-stage="busan">11:40 부산역</button>
-    <button type="button" data-stage="gaegeum">15:00 워크숍 후</button>
-    <button type="button" data-stage="arte">17:10 아르떼뮤지엄</button>
+    <button type="button" data-stage="busan"><span data-s="bus1">11:40</span> 부산역</button>
+    <button type="button" data-stage="gaegeum"><span data-s="bus2">15:00</span> 워크숍 후</button>
+    <button type="button" data-stage="arte"><span data-s="bus3">17:10</span> 아르떼뮤지엄</button>
    </div>
    <label class="sel"><span>본인 이름</span>
     <select id="me"><option value="">이름을 선택하세요</option></select>
@@ -241,7 +260,7 @@ a { color:inherit; }
 
 <!-- 02 3일 중식 -->
 <section class="slide" id="s2"><div class="card">
- <div class="head"><div class="no">02</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 중식 안내</h2><div class="s">12:00 ~ 13:00</div></div>
+ <div class="head"><div class="no">02</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 중식 안내</h2><div class="s"><span data-s="lunch1">12:00 ~ 13:00</span></div></div>
  <div class="body">
   <div class="photo"><img src="img/lunch1.jpg" alt="불끈낙지보쌈 개금점 외관" loading="lazy"></div>
   <div class="box">
@@ -260,7 +279,7 @@ a { color:inherit; }
 
 <!-- 03 워크숍 장소 -->
 <section class="slide" id="s3"><div class="card">
- <div class="head"><div class="no">03</div><div class="k">워크숍 안내</div><h2>부서별 워크숍 장소 안내</h2><div class="s">12. 3.(목) 13:30 ~ 15:00</div></div>
+ <div class="head"><div class="no">03</div><div class="k">워크숍 안내</div><h2>부서별 워크숍 장소 안내</h2><div class="s">12. 3.(목) <span data-s="ws1">13:30 ~ 15:00</span></div></div>
  <div class="body">
   <div class="box">
    <div class="venue">
@@ -279,12 +298,6 @@ a { color:inherit; }
     <div class="big">모임공간 틈만나면</div>
     <p class="txt">콘텐츠 설계·개발 진행 상황 및 일정 점검</p>
     <div class="pw"><span>입실 비밀번호</span><b data-pw="teum">추후 안내</b></div>
-    <details class="admin"><summary>관리자: 입실 비밀번호 입력</summary>
-     <label>관리자 PIN<input type="password" id="adminPin" inputmode="numeric" autocomplete="off"></label>
-     <label>틈만나면 비밀번호<input type="text" id="teumPw" inputmode="numeric" autocomplete="off" placeholder="비워서 저장하면 ‘추후 안내’"></label>
-     <button type="button" id="savePw">저장</button>
-     <p class="hint" id="pwMsg"></p>
-    </details>
    </div>
   </div>
   <div class="box">
@@ -297,14 +310,14 @@ a { color:inherit; }
    </div>
    <div class="maprow"><span>르하임스터디카페</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div></div><div class="maprow"><span>모임공간 틈만나면</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div></div>
   </div>
-  <div class="notice">워크숍 종료 후 <b>15:00 개금역 1번 출구</b>에서 버스에 탑승하시기 바랍니다.</div>
+  <div class="notice">워크숍 종료 후 <b><span data-s="bus2">15:00</span> 개금역 1번 출구</b>에서 버스에 탑승하시기 바랍니다.</div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
 <!-- 04 아르떼뮤지엄 -->
 <section class="slide" id="s4"><div class="card">
- <div class="head"><div class="no">04</div><div class="k">워크숍 안내</div><h2>아르떼뮤지엄 부산</h2><div class="s">12. 3.(목) 15:40 ~ 17:10</div></div>
+ <div class="head"><div class="no">04</div><div class="k">워크숍 안내</div><h2>아르떼뮤지엄 부산</h2><div class="s">12. 3.(목) <span data-s="arte">15:40 ~ 17:10</span></div></div>
  <div class="body">
   <figure class="vid"><div class="video" style="padding-top:31%;background-image:url(img/arte_xmas.jpg)"><iframe src="https://player.vimeo.com/video/1231516112?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1" title="TROPICAL CHRISTMAS" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
    <figcaption><b>HOLIDAY SPECIAL</b> 크리스마스 시즌 한정 연출(11. 28. ~ 12. 27.)</figcaption></figure>
@@ -349,10 +362,10 @@ a { color:inherit; }
   </div>
   <div class="box">
    <dl class="kv" style="row-gap:13px">
-    <dt>체크인</dt><dd>12. 3.(목) 18:00</dd>
-    <dt>조식</dt><dd>L층 레스토랑 · 07:30 ~ 09:30</dd>
-    <dt>합동 워크숍</dt><dd>2층 스타일 홀 · 10:00 ~ 12:00</dd>
-    <dt>체크아웃</dt><dd>12. 4.(금) 11:00까지</dd>
+    <dt>체크인</dt><dd>12. 3.(목) <span data-s="checkin">18:00</span></dd>
+    <dt>조식</dt><dd>L층 레스토랑 · <span data-s="breakfast">07:30 ~ 09:30</span></dd>
+    <dt>합동 워크숍</dt><dd>2층 스타일 홀 · <span data-s="ws2">10:00 ~ 12:00</span></dd>
+    <dt>체크아웃</dt><dd>12. 4.(금) <span data-s="checkout">11:00</span>까지</dd>
    </dl>
   </div>
   <div class="notice">합동 워크숍 시간과 체크아웃 시간이 겹치므로 <b>워크숍 전 짐 정리</b>를 부탁드립니다.</div>
@@ -362,7 +375,7 @@ a { color:inherit; }
 
 <!-- 06 석식 -->
 <section class="slide" id="s6"><div class="card">
- <div class="head"><div class="no">06</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 석식 안내</h2><div class="s">18:30 ~ 20:30</div></div>
+ <div class="head"><div class="no">06</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 석식 안내</h2><div class="s"><span data-s="dinner">18:30 ~ 20:30</span></div></div>
  <div class="body">
   <div class="photo"><img src="img/dinner.jpg" alt="해운대박선장 외관" loading="lazy"></div>
   <div class="box">
@@ -389,7 +402,7 @@ a { color:inherit; }
 
 <!-- 07 4일 중식 -->
 <section class="slide" id="s7"><div class="card">
- <div class="head"><div class="no">07</div><div class="k">워크숍 안내</div><h2>12. 4.(금) 중식 안내</h2><div class="s">12:00 ~ 13:00</div></div>
+ <div class="head"><div class="no">07</div><div class="k">워크숍 안내</div><h2>12. 4.(금) 중식 안내</h2><div class="s"><span data-s="lunch2">12:00 ~ 13:00</span></div></div>
  <div class="body">
   <div class="photo"><img src="img/lunch2.jpg" alt="속씨원한 대구탕 해운대점 외관" loading="lazy"></div>
   <div class="box">
@@ -410,6 +423,21 @@ a { color:inherit; }
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
+</div>
+
+<div class="adm" id="adm" hidden>
+ <div class="adm-in" role="dialog" aria-modal="true" aria-labelledby="admTitle">
+  <div class="adm-head"><h2 id="admTitle">관리자 설정</h2><button type="button" id="admClose" aria-label="닫기">✕</button></div>
+  <label class="af">관리자 PIN<input type="password" id="admPin" inputmode="numeric" autocomplete="off"></label>
+  <div class="asec">표지 공지 <small>비워 두면 표시하지 않음</small></div>
+  <label class="af"><textarea id="admNotice" rows="2" maxlength="120" placeholder="예) 아르떼뮤지엄 관람 후 탑승 시각이 17:30으로 변경되었습니다."></textarea></label>
+  <div class="asec">입실 비밀번호</div>
+  <label class="af">모임공간 틈만나면<input type="text" id="admTeum" inputmode="numeric" autocomplete="off" placeholder="비워 두면 ‘추후 안내’"></label>
+  <div class="asec">일정 <small>비워 두면 기본값으로 되돌림</small></div>
+  <div id="admSched"></div>
+  <button type="button" id="admSave" class="admsave">저장</button>
+  <p class="hint" id="admMsg"></p>
+ </div>
 </div>
 
 <div class="nav">
@@ -433,24 +461,76 @@ function showPasswords() {
   });
 }
 showPasswords();
-fetch('/api/settings').then(function (r) { return r.json(); }).then(function (j) {
-  if (j && j.ok && j.passwords) { Object.keys(j.passwords).forEach(function (k) { if (j.passwords[k]) PASSWORDS[k] = j.passwords[k]; }); showPasswords(); }
-}).catch(function () {});
+var SCHED = [
+  ['bus1', '버스 탑승 · 부산역 집결'],
+  ['lunch1', '12. 3. 중식'],
+  ['ws1', '12. 3. 부서별 워크숍'],
+  ['bus2', '버스 탑승 · 워크숍 후 개금역 집결'],
+  ['arte', '아르떼뮤지엄 관람'],
+  ['bus3', '버스 탑승 · 아르떼뮤지엄 출발'],
+  ['checkin', '숙소 체크인'],
+  ['dinner', '12. 3. 석식'],
+  ['breakfast', '12. 4. 조식'],
+  ['ws2', '12. 4. 전체 합동 워크숍'],
+  ['checkout', '12. 4. 체크아웃'],
+  ['lunch2', '12. 4. 중식']
+];
+var SCHED_DEFAULT = {};
+SCHED.forEach(function (x) { var el = document.querySelector('[data-s="' + x[0] + '"]'); SCHED_DEFAULT[x[0]] = el ? el.textContent : ''; });
+var SETTINGS = { schedule: {}, notice: '' };
+function applySettings() {
+  SCHED.forEach(function (x) {
+    var v = SETTINGS.schedule[x[0]] || SCHED_DEFAULT[x[0]];
+    document.querySelectorAll('[data-s="' + x[0] + '"]').forEach(function (el) { el.textContent = v; });
+  });
+  var cn = document.getElementById('cnotice');
+  if (SETTINGS.notice) { document.getElementById('cnoticeText').textContent = SETTINGS.notice; cn.hidden = false; } else { cn.hidden = true; }
+  showPasswords();
+}
+function loadSettings() {
+  return fetch('/api/settings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok) return;
+    PASSWORDS.teum = (j.passwords && j.passwords.teum) || '';
+    SETTINGS.schedule = j.schedule || {}; SETTINGS.notice = j.notice || '';
+    applySettings();
+  }).catch(function () {});
+}
+loadSettings();
 (function () {
-  var b = document.getElementById('savePw'); if (!b) return;
-  var msg = document.getElementById('pwMsg');
-  b.addEventListener('click', function () {
-    var pin = document.getElementById('adminPin').value.trim(), pw = document.getElementById('teumPw').value.trim();
+  var adm = document.getElementById('adm'), box = document.getElementById('admSched'), msg = document.getElementById('admMsg');
+  SCHED.forEach(function (x) {
+    var l = document.createElement('label'); l.className = 'af'; l.textContent = x[1];
+    var i = document.createElement('input'); i.type = 'text'; i.id = 'sch_' + x[0]; i.placeholder = SCHED_DEFAULT[x[0]];
+    l.appendChild(i); box.appendChild(l);
+  });
+  function open() {
+    SCHED.forEach(function (x) { document.getElementById('sch_' + x[0]).value = SETTINGS.schedule[x[0]] || SCHED_DEFAULT[x[0]]; });
+    document.getElementById('admTeum').value = PASSWORDS.teum || '';
+    document.getElementById('admNotice').value = SETTINGS.notice || '';
+    msg.textContent = ''; adm.hidden = false;
+  }
+  function close() { adm.hidden = true; }
+  document.getElementById('admOpen').addEventListener('click', open);
+  document.getElementById('admClose').addEventListener('click', close);
+  adm.addEventListener('click', function (e) { if (e.target === adm) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !adm.hidden) close(); });
+  document.getElementById('admSave').addEventListener('click', function () {
+    var pin = document.getElementById('admPin').value.trim();
     if (!pin) { msg.textContent = '관리자 PIN을 입력하시기 바랍니다.'; msg.className = 'hint err'; return; }
-    b.disabled = true;
-    fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin: pin, teum: pw }) })
+    var sched = {};
+    SCHED.forEach(function (x) { var v = document.getElementById('sch_' + x[0]).value.trim(); sched[x[0]] = (v === SCHED_DEFAULT[x[0]]) ? '' : v; });
+    var body = { pin: pin, teum: document.getElementById('admTeum').value.trim(), notice: document.getElementById('admNotice').value.trim(), schedule: sched };
+    var btn = this; btn.disabled = true;
+    fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.ok) { PASSWORDS.teum = pw; showPasswords(); msg.textContent = '저장되었습니다. 모든 참가자 화면에 반영됩니다.'; msg.className = 'hint'; document.getElementById('adminPin').value = ''; }
-        else { msg.textContent = (j && j.error) || '저장하지 못했습니다.'; msg.className = 'hint err'; }
+        if (j && j.ok) {
+          PASSWORDS.teum = (j.passwords && j.passwords.teum) || ''; SETTINGS.schedule = j.schedule || {}; SETTINGS.notice = j.notice || '';
+          applySettings(); msg.textContent = '저장되었습니다. 모든 참가자 화면에 반영됩니다.'; msg.className = 'hint';
+        } else { msg.textContent = (j && j.error) || '저장하지 못했습니다.'; msg.className = 'hint err'; }
       })
       .catch(function () { msg.textContent = '저장하지 못했습니다. 네트워크를 확인하시기 바랍니다.'; msg.className = 'hint err'; })
-      .then(function () { b.disabled = false; });
+      .then(function () { btn.disabled = false; });
   });
 })();
 (function () {

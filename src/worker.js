@@ -36,6 +36,16 @@ async function checkin(url, env) {
   return json({ ok: true, state: await state(db) });
 }
 
+const SCHED_KEYS = ['bus1','lunch1','ws1','bus2','arte','bus3','checkin','dinner','breakfast','ws2','checkout','lunch2'];
+
+async function readSettings(db) {
+  const { results } = await db.prepare('SELECT k, v FROM settings').all();
+  const m = {}; for (const r of results) m[r.k] = r.v;
+  const schedule = {};
+  for (const k of SCHED_KEYS) if (m['sch_' + k]) schedule[k] = m['sch_' + k];
+  return { ok: true, passwords: { teum: m.pw_teum || '' }, schedule, notice: m.notice || '' };
+}
+
 async function settings(request, env) {
   const db = env.DB;
   await db.prepare('CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)').run();
@@ -44,11 +54,16 @@ async function settings(request, env) {
     let body = {};
     try { body = await request.json(); } catch (e) { return json({ ok: false, error: '잘못된 요청입니다.' }, 400); }
     if (String(body.pin || '') !== String(env.ADMIN_PIN)) return json({ ok: false, error: '관리자 PIN이 일치하지 않습니다.' }, 403);
-    const teum = String(body.teum || '').slice(0, 20);
-    await db.prepare('INSERT INTO settings (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind('pw_teum', teum).run();
+    const up = db.prepare('INSERT INTO settings (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v');
+    const ops = [];
+    if ('teum' in body) ops.push(up.bind('pw_teum', String(body.teum || '').slice(0, 20)));
+    if ('notice' in body) ops.push(up.bind('notice', String(body.notice || '').slice(0, 200)));
+    if (body.schedule && typeof body.schedule === 'object') {
+      for (const k of SCHED_KEYS) if (k in body.schedule) ops.push(up.bind('sch_' + k, String(body.schedule[k] || '').slice(0, 60)));
+    }
+    if (ops.length) await db.batch(ops);
   }
-  const row = await db.prepare('SELECT v FROM settings WHERE k = ?1').bind('pw_teum').first();
-  return json({ ok: true, passwords: { teum: row ? row.v : '' } });
+  return json(await readSettings(db));
 }
 
 export default {
