@@ -141,6 +141,9 @@ a { color:inherit; }
   background:linear-gradient(to top, rgba(246,242,241,1) 55%, rgba(246,242,241,0)); pointer-events:none; }
 .nav button { pointer-events:auto; width:36px; height:36px; border-radius:50%; border:0; background:#fff; color:var(--c); font-size:18px; font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.12); cursor:pointer; }
 .nav button:disabled { opacity:.3; }
+.nav .home { width:auto; height:36px; padding:0 14px 0 11px; border-radius:18px; display:inline-flex; align-items:center; gap:5px; font:inherit; font-size:13.5px; font-weight:800; background:var(--c); color:#fff; }
+.nav .home svg { width:16px; height:16px; }
+.nav .home.hide { visibility:hidden; }
 .dots { display:flex; gap:6px; pointer-events:auto; }
 .dots button { width:8px; height:8px; padding:0; border-radius:4px; background:#d6cccd; box-shadow:none; transition:width .2s; }
 .dots button.on { width:22px; background:var(--c); }
@@ -405,6 +408,7 @@ a { color:inherit; }
 </div>
 
 <div class="nav">
+ <button id="home" class="home" aria-label="목차로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 7h14M5 12h14M5 17h14"/></svg>목차</button>
  <button id="prev" aria-label="이전">‹</button>
  <div class="dots" id="dots"></div>
  <button id="next" aria-label="다음">›</button>
@@ -467,8 +471,11 @@ fetch('/api/settings').then(function (r) { return r.json(); }).then(function (j)
     }
     Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === cur ? 'on' : ''; });
     prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    home.className = 'home' + (cur === 0 ? ' hide' : '');
     if (history.replaceState) history.replaceState(null, '', '#s' + cur);
   }
+  var home = document.getElementById('home');
+  home.addEventListener('click', function () { go(0); });
   prev.addEventListener('click', function () { go(cur - 1); });
   next.addEventListener('click', function () { go(cur + 1); });
   var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); });
