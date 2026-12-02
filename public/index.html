@@ -65,6 +65,7 @@ a { color:inherit; }
 .menuimg img { display:block; width:100%; height:auto; }
 .pw { margin-top:10px; display:flex; justify-content:space-between; align-items:center; background:var(--bg); border-radius:10px; padding:10px 14px; font-size:14px; color:var(--sub); }
 .pw b { font-size:22px; font-weight:900; color:var(--c); letter-spacing:.08em; white-space:nowrap; }
+.pw b.rt { font-size:17px; letter-spacing:0; }
 .pw b.tbd { font-size:15px; letter-spacing:0; color:var(--mute); }
 .vid { margin:0; }
 .vid .video { background-size:cover; background-position:center; }
@@ -291,12 +292,14 @@ a { color:inherit; }
     <span class="tag">미디어제작팀 · 입학홍보팀</span>
     <div class="big">르하임스터디카페 개금점</div>
     <p class="txt">6인 스터디룸 · AI 활용 XR 콘텐츠 제작 노하우 공유</p>
+    <div class="pw"><span>대여 시간</span><b class="rt"><span data-s="room">13:00 ~ 15:00</span></b></div><p class="hint" style="margin-top:4px"><span data-room-start>13:00</span>부터 입실 가능합니다.</p>
     <div class="pw"><span>입실 비밀번호</span><b data-pw="leheim">추후 안내</b></div>
    </div>
    <div class="venue">
     <span class="tag">콘텐츠개발팀</span>
     <div class="big">모임공간 틈만나면</div>
     <p class="txt">콘텐츠 설계·개발 진행 상황 및 일정 점검</p>
+    <div class="pw"><span>대여 시간</span><b class="rt"><span data-s="room">13:00 ~ 15:00</span></b></div><p class="hint" style="margin-top:4px"><span data-room-start>13:00</span>부터 입실 가능합니다.</p>
     <div class="pw"><span>입실 비밀번호</span><b data-pw="teum">추후 안내</b></div>
    </div>
   </div>
@@ -465,6 +468,7 @@ var SCHED = [
   ['bus1', '버스 탑승 · 부산역 집결'],
   ['lunch1', '12. 3. 중식'],
   ['ws1', '12. 3. 부서별 워크숍'],
+  ['room', '스터디룸·모임공간 대여 시간'],
   ['bus2', '버스 탑승 · 워크숍 후 개금역 집결'],
   ['arte', '아르떼뮤지엄 관람'],
   ['bus3', '버스 탑승 · 아르떼뮤지엄 출발'],
@@ -483,6 +487,8 @@ function applySettings() {
     var v = SETTINGS.schedule[x[0]] || SCHED_DEFAULT[x[0]];
     document.querySelectorAll('[data-s="' + x[0] + '"]').forEach(function (el) { el.textContent = v; });
   });
+  var rs = (SETTINGS.schedule.room || SCHED_DEFAULT.room || '').split('~')[0].trim();
+  document.querySelectorAll('[data-room-start]').forEach(function (el) { el.textContent = rs; });
   var cn = document.getElementById('cnotice');
   if (SETTINGS.notice) { document.getElementById('cnoticeText').textContent = SETTINGS.notice; cn.hidden = false; } else { cn.hidden = true; }
   showPasswords();

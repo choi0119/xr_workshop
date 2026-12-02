@@ -36,7 +36,7 @@ async function checkin(url, env) {
   return json({ ok: true, state: await state(db) });
 }
 
-const SCHED_KEYS = ['bus1','lunch1','ws1','bus2','arte','bus3','checkin','dinner','breakfast','ws2','checkout','lunch2'];
+const SCHED_KEYS = ['bus1','lunch1','ws1','room','bus2','arte','bus3','checkin','dinner','breakfast','ws2','checkout','lunch2'];
 
 async function readSettings(db) {
   const { results } = await db.prepare('SELECT k, v FROM settings').all();
