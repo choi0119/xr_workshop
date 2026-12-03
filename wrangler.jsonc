@@ -5,13 +5,20 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "workshop-checkin",
-      "database_id": "2dfae858-8af7-462d-ac85-0142ea84357a"
-    }
+    { "binding": "DB", "database_name": "workshop-checkin", "database_id": "2dfae858-8af7-462d-ac85-0142ea84357a" }
   ],
   "routes": [
     { "pattern": "xrworkshop.glenn.kr", "custom_domain": true }
-  ]
+  ],
+  "env": {
+    "staging": {
+      "name": "kcu-workshop-staging",
+      "d1_databases": [
+        { "binding": "DB", "database_name": "workshop-checkin-staging", "database_id": "2893cf78-d851-4508-9493-072468ce6720" }
+      ],
+      "routes": [
+        { "pattern": "xrworkshop-stg.glenn.kr", "custom_domain": true }
+      ]
+    }
+  }
 }

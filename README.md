@@ -20,3 +20,9 @@
 
 ## 자동 배포
 이 저장소의 main 브랜치에 커밋하면 Cloudflare Workers Builds가 자동으로 `npx wrangler deploy`를 실행합니다.
+
+## 스테이징 → 운영 배포 절차
+- `staging` 브랜치 커밋 → 스테이징 Worker(kcu-workshop-staging) 자동 배포 → https://xrworkshop-stg.glenn.kr 에서 검수
+- 이상이 없으면 `staging`을 `main`에 병합 → 운영 Worker(kcu-workshop) 자동 배포 → https://xrworkshop.glenn.kr
+- 스테이징은 별도 D1(workshop-checkin-staging)을 사용하므로 테스트 데이터가 운영에 섞이지 않습니다.
+- 스테이징 관리자 PIN은 Worker(kcu-workshop-staging)의 Secret `ADMIN_PIN`으로 따로 설정합니다.
