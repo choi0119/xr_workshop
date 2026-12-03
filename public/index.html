@@ -256,6 +256,99 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 .swipe { text-align:center; font-size:13px; color:var(--mute); margin-top:4px; }
 .foot { margin-top:18px; padding:0 18px; font-size:12.5px; color:var(--mute); display:flex; justify-content:space-between; }
 .foot b { color:var(--c); }
+/* remaining-tasks slides */
+.kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.kpis div { background:#fff; border-radius:12px; padding:13px 14px; display:flex; gap:10px; align-items:center; }
+.kpis b { font-size:28px; font-weight:900; color:var(--c); line-height:1; white-space:nowrap; }
+.kpis span { font-size:13px; font-weight:700; line-height:1.35; }
+.kpis small { font-weight:500; color:var(--mute); font-size:11.5px; }
+.lbl .lg { float:right; font-weight:600; color:var(--mute); letter-spacing:0; font-size:11.5px; }
+.sw { display:inline-block; width:14px; height:8px; border-radius:3px; background:var(--c); margin:0 3px 0 8px; vertical-align:middle; }
+.sw.now { background:#f3dfe2; }
+.gantt { margin-top:6px; font-size:13px; }
+.gr { display:grid; grid-template-columns:44% 1fr; align-items:center; min-height:30px; border-bottom:1px solid #f3eeef; }
+.gt { padding:5px 8px 5px 0; line-height:1.35; font-weight:600; }
+.gt i { font-style:normal; display:inline-block; min-width:24px; font-size:10.5px; font-weight:800; color:var(--c); background:var(--c2); border-radius:5px; padding:0 4px; margin-right:6px; text-align:center; }
+.gt em { font-style:normal; font-size:11px; font-weight:600; color:var(--mute); margin-left:6px; white-space:nowrap; }
+.gc { position:relative; height:100%; min-height:30px; display:flex; }
+.gc::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:16.667%; background:#f8ecee; }
+.gh { border-bottom:2px solid var(--c); min-height:28px; }
+.gh .gt { font-size:11.5px; color:var(--mute); }
+.gm { position:relative; flex:1; text-align:center; font-size:11.5px; font-weight:800; color:var(--sub); }
+.gm.now { color:var(--c); }
+.gb { position:absolute; top:50%; height:12px; margin-top:-6px; left:calc(var(--s) * 16.667% + 3px); width:calc((var(--e) - var(--s)) * 16.667% - 6px); background:var(--c); border-radius:6px; opacity:.88; }
+.gg { margin-top:12px; padding:6px 0 4px; font-size:13.5px; font-weight:800; color:var(--ink); }
+.gg b { display:inline-block; width:20px; height:20px; line-height:20px; text-align:center; border-radius:6px; background:var(--c); color:#fff; font-size:12px; margin-right:7px; }
+.phase { display:grid; gap:8px; margin-top:4px; }
+.phase div { background:var(--bg); border-radius:10px; padding:12px 14px; border-top:3px solid var(--c); }
+.phase em { font-style:normal; font-size:12px; font-weight:800; color:var(--c); }
+.phase b { display:block; font-size:16px; margin-top:2px; }
+.phase span { display:block; font-size:13.5px; line-height:1.55; color:var(--sub); margin-top:4px; }
+.ktab > div { display:grid; grid-template-columns:30% 22% 1fr; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid #f0eaeb; font-size:13.5px; line-height:1.5; }
+.ktab > div > span:first-child { font-weight:700; }
+.ktab > div > b { font-size:18px; font-weight:900; color:var(--c); white-space:nowrap; }
+.ktab > div em { font-style:normal; font-weight:800; color:var(--c); }
+.ktab > div > span:last-child { color:var(--sub); }
+.ktab .kh { padding:4px 0 6px; border-bottom:2px solid var(--c); font-size:11.5px; color:var(--mute); }
+.ktab .kh span { font-weight:700 !important; color:var(--mute) !important; }
+.auto3, .roles { display:grid; gap:8px; margin-top:4px; }
+.auto3 div { background:var(--bg); border-radius:10px; padding:13px 14px; }
+.auto3 b { display:block; font-size:15px; }
+.auto3 em { display:inline-block; font-style:normal; font-size:12.5px; font-weight:800; color:#fff; background:var(--c); border-radius:8px; padding:1px 9px; margin-top:6px; }
+.auto3 span { display:block; font-size:13.5px; line-height:1.55; color:var(--sub); margin-top:6px; }
+.auto3 small { display:block; font-size:11.5px; color:var(--mute); margin-top:6px; }
+.roles div { display:grid; grid-template-columns:130px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #f0eaeb; font-size:13.5px; line-height:1.5; }
+.roles b { color:var(--c); }
+.roles span { color:var(--sub); }
+
+/* ===== PC / presentation layout ===== */
+@media (min-width:900px) {
+  .card { max-width:1100px; zoom:var(--z, 1); padding-bottom:96px; }
+  .head { padding:40px 40px 32px; border-radius:0 0 22px 22px; }
+  .head .no { font-size:110px; right:34px; top:12px; }
+  .head h2 { font-size:36px; }
+  .head .s { font-size:17px; }
+  .head .k { font-size:14px; }
+  .body { display:block; columns:2; column-gap:18px; padding:22px 28px 0; }
+  .body > * { break-inside:avoid; margin-bottom:16px; }
+  .body > .alert, .body > .cnotice, .body > .cap, .body > .notice, .body > .kpis, .body > .wfull { column-span:all; }
+  .box { padding:22px 24px; border-radius:16px; }
+  .txt { font-size:16px; }
+  .kv { font-size:16.5px; }
+  .foot { padding:0 30px; font-size:13px; }
+  .card.wide .body, .card.one .body { columns:1; }
+  /* cover */
+  .cover .head { padding:64px 48px 48px; }
+  .cover h1 { font-size:46px; }
+  .cover .d { font-size:18px; }
+  .cover .body { columns:1; }
+  .toc { grid-template-columns:1fr 1fr; column-gap:12px; }
+  .toc .tochead { grid-column:1 / -1; }
+  /* talk deck */
+  .deck { grid-template-columns:1fr 1fr; gap:12px; }
+  .gallery { grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .md { font-size:16px; }
+  #roster { grid-template-columns:repeat(4, 1fr); }
+  /* remaining-tasks slides */
+  .kpis { grid-template-columns:repeat(4, 1fr); gap:12px; }
+  .kpis div { padding:18px 20px; }
+  .kpis b { font-size:38px; }
+  .kpis span { font-size:14px; }
+  .gantt { font-size:14.5px; }
+  .gr { grid-template-columns:40% 1fr; min-height:34px; }
+  .gm { font-size:13px; }
+  .phase { grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .phase b { font-size:18px; }
+  .ktab > div { grid-template-columns:22% 14% 1fr; font-size:15px; padding:12px 0; }
+  .ktab > div > b { font-size:22px; }
+  .auto3 { grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .auto3 b { font-size:16px; }
+  .roles { grid-template-columns:1fr 1fr; column-gap:28px; }
+  .roles div { grid-template-columns:150px 1fr; font-size:14.5px; }
+  .nav { zoom:var(--z, 1); }
+  .nav button { width:40px; height:40px; }
+  .adm-in { max-width:640px; }
+}
 /* nav */
 .nav { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; align-items:center; gap:14px; padding:12px 0 calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(to top, rgba(246,242,241,1) 55%, rgba(246,242,241,0)); pointer-events:none; }
@@ -268,6 +361,16 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 .dots button { width:8px; height:8px; padding:0; border-radius:4px; background:#d6cccd; box-shadow:none; transition:width .2s; }
 .dots button.on { width:22px; background:var(--c); }
 </style>
+<script>
+(function () {
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight, z = 1;
+    if (w >= 900) z = Math.max(0.8, Math.min(w / 1180, h / 780, 2.4));
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="stgbar" id="stgbar" hidden>스테이징(검수용) · 실제 참가자에게 보이지 않는 화면입니다</div>
@@ -296,7 +399,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <a href="#s8"><span>08</span>발표 1 · XR 공학교육 교수설계모형<i>›</i></a>
    <a href="#s9"><span>09</span>발표 2 · 부산디지털대학교 방문 결과<i>›</i></a>
    <a href="#s10"><span>10</span>스튜디오 투어 사진<i>›</i></a>
-   <a href="#s11"><span>11</span>향후 사업일정<i>›</i></a>
+   <a href="#s11"><span>11</span>향후 추진 일정<i>›</i></a>
+   <a href="#s12"><span>12</span>성과지표 점검과 부서별 과제<i>›</i></a>
   </nav>
   <div class="admbtn-wrap"><button type="button" id="admOpen" class="admbtn" aria-label="관리자 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="swipe">좌우로 넘기거나 목차를 눌러 확인하시기 바랍니다.</div>
@@ -570,7 +674,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 </div></section>
 
 <!-- 09 발표 2 · 방문 결과보고 -->
-<section class="slide" id="s9"><div class="card">
+<section class="slide" id="s9"><div class="card one">
  <div class="head"><div class="no">09</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>부산디지털대학교<br>방문 결과보고</h2><div class="s">사업운영팀</div></div>
  <div class="body">
   <div class="box md" id="reportMd"><p class="empty">워크숍 당일 게시될 예정입니다.</p></div>
@@ -579,7 +683,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 </div></section>
 
 <!-- 10 스튜디오 투어 -->
-<section class="slide" id="s10"><div class="card">
+<section class="slide" id="s10"><div class="card one">
  <div class="head"><div class="no">10</div><div class="k">12. 3.(목) 부산디지털대학교</div><h2>스튜디오 투어</h2><div class="s" id="photoCount">사진</div></div>
  <div class="body">
   <div class="gallery" id="gallery"><p class="empty">사진이 등록되면 이곳에 표시됩니다.</p></div>
@@ -588,13 +692,72 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 </div></section>
 
 <!-- 11 향후 사업일정 -->
-<section class="slide" id="s11"><div class="card">
- <div class="head"><div class="no">11</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>향후 사업일정</h2><div class="s">2026년 사이버대학 디지털 교육환경 고도화 지원사업</div></div>
+<section class="slide" id="s11"><div class="card wide">
+ <div class="head"><div class="no">11</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>향후 추진 일정</h2><div class="s">콘텐츠 제작 이후 남은 업무 · 2026. 12. ~ 2027. 2.</div></div>
  <div class="body">
-  <div class="roadmap" id="roadmap"><p class="empty">워크숍 당일 게시될 예정입니다.</p></div>
+  <div class="kpis">
+   <div><b>3</b><span>개월 남은 기간<br><small>12월 · 1월 · 2월</small></span></div>
+   <div><b>19</b><span>진행·예정 세부 업무<br><small>실행계획서 기준</small></span></div>
+   <div><b>6</b><span>운영 교육과정<br><small>정규 3 · 비교과 3</small></span></div>
+   <div><b>2월</b><span>사업 종료<br><small>환류·결과보고</small></span></div>
+  </div>
+  <div class="box">
+   <div class="lbl">세부 업무별 일정 <small class="lg"><span class="sw"></span>추진 기간 <span class="sw now"></span>현재(12월)</small></div>
+   <div class="gantt"><div class="gr gh"><div class="gt">세부 업무</div><div class="gc"><span class="gm">9월</span><span class="gm">10월</span><span class="gm">11월</span><span class="gm now">12월</span><span class="gm">1월</span><span class="gm">2월</span></div></div><div class="gg"><b>A</b>XR·AI 인프라</div><div class="gr"><div class="gt"><i>A3</i>생성형 AI 솔루션 구독·활용<em>8월부터</em></div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gg"><b>B</b>LMS 고도화</div><div class="gr"><div class="gt"><i>B1</i>신규 LMS(Moodle 5.1) 운영 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B2</i>학습분석 시스템 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>다국어 자동 더빙 기능 고도화</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>콘텐츠 요약 서비스 개발</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>2027학년도 1학기 콘텐츠 제작에 활용</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>C</b>XR 콘텐츠 개발·품질</div><div class="gr"><div class="gt"><i>C2</i>교과목 운영</div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C2</i>환류 및 결과보고</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C3</i>학생 대상 강의평가</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>개발자 대상 콘텐츠 모니터링</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>만족도 조사</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>수업향상관리위원회 환류</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>D</b>콘텐츠 운영·확산</div><div class="gr"><div class="gt"><i>D1</i>「냉동 및 공기조화」·「소방설비의 이해」 운영<em>2학기</em></div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D1</i>「스마트 공사감리 및 품질관리」 운영<em>겨울학기</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「우리 집에 필요한 소화기는?」</div><div class="gc"><span class="gb" style="--s:1;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「에어컨·냉난방 문제, 생활 점검 가이드」</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「부실 공사 피하는 법」</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D3</i>지·산·학·관 콘텐츠 수요 확인</div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D3</i>교육 서비스 및 콘텐츠 제공</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div></div>
+  </div>
+  <div class="box">
+   <div class="lbl">단계별 핵심 메시지</div>
+   <div class="phase">
+    <div><em>12월</em><b>운영 전환과 1차 점검</b><span>겨울계절학기 신규 LMS·학습분석 적용, 「스마트 공사감리」 개설, 2학기 과목 강의평가·콘텐츠 모니터링·만족도 조사</span></div>
+    <div><em>1월</em><b>분석과 환류</b><span>수업향상관리위원회 환류, 교과목 CQI, 콘텐츠 요약 서비스 개발, 2027-1학기 제작 반영</span></div>
+    <div><em>2월</em><b>성과 정리와 확산</b><span>겨울학기·비교과 운영 마무리, 환류 및 결과보고, 지·산·학·관 교육 서비스 제공</span></div>
+   </div>
+  </div>
+  <p class="cap">출처: 사이버대학 디지털 교육환경 고도화 지원 실행계획서(2026. 5.) 2.4 세부 사업 추진 계획</p>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
+
+<!-- 12 성과지표·부서별 과제 -->
+<section class="slide" id="s12"><div class="card wide">
+ <div class="head"><div class="no">12</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>성과지표 점검과 부서별 과제</h2><div class="s">사업 종료 전 반드시 확보해야 할 성과</div></div>
+ <div class="body">
+  <div class="box">
+   <div class="lbl">핵심지표</div>
+   <div class="ktab">
+    <div class="kh"><span>지표</span><span>목표</span><span>남은 확인 사항</span></div>
+    <div><span>디지털 인프라 구축률</span><b>100%</b><span>LMS 고도화(학습분석시스템) <em>26년 12월</em> 구축 완료 · 점검 보고서 제출</span></div>
+    <div><span>교과목 개발률</span><b>100%</b><span>「스마트 공사감리 및 품질관리」 <em>겨울학기</em> 개설, 비교과 「부실 공사 피하는 법」 <em>26년 12월</em> 적용</span></div>
+    <div><span>이수율</span><b>95.5%</b><span>2025-2 평균 94.4% 대비 1.1%p 향상 · 학습분석 기반 부진학생 관리</span></div>
+    <div><span>만족도</span><b>88.28점</b><span>강의 종료 후 강의평가 실시 → 수업향상관리위원회 분석</span></div>
+    <div><span>교육 확산</span><b>3건</b><span>안전 관련 기관 1건 · 학교 안전교육기관 1건 · 타 대학·기관 공동운영 수요 1건 이상</span></div>
+    <div><span>교육과정 공동 활용</span><b>100명</b><span>타 사이버대·고려대 학점교류, 미래교육원 참여 확대</span></div>
+   </div>
+  </div>
+  <div class="box">
+   <div class="lbl">자율지표</div>
+   <div class="auto3">
+    <div><b>교직원 XR 개발·운영 역량 향상도</b><em>30% 향상</em><span>운영 종료 후 사후 진단(동일 도구) → 사전 대비 향상률·t검정</span><small>교수학습혁신센터 · 교육개발혁신센터</small></div>
+    <div><b>상호작용 활성 지수</b><em>평균 5건 이상</em><span>수업 후 3개 과목의 콘텐츠·학습활동 상호작용을 기존 콘텐츠와 비교</span><small>교수학습혁신센터 · 교학처</small></div>
+    <div><b>학생 모니터링 조사</b><em>심층 인터뷰</em><span>과목별 10명 · 수강 전/중/후 3회 → 수강 중·후 인터뷰 진행</span><small>교수학습혁신센터</small></div>
+   </div>
+  </div>
+  <div class="box">
+   <div class="lbl">부서별 과제</div>
+   <div class="roles">
+    <div><b>운영위원회</b><span>성과지표 최종 점검, 리스크 대응·조정</span></div>
+    <div><b>사업운영팀</b><span>일정·부서별 진행 관리, 성과지표 취합, 결과보고 총괄</span></div>
+    <div><b>교수학습혁신센터</b><span>강의평가·만족도 분석, 역량 사후진단, 학생 인터뷰, 교수설계모형 최종 검토</span></div>
+    <div><b>교육개발혁신센터</b><span>겨울학기 콘텐츠 품질 모니터링, 다국어 더빙·요약 서비스, 2027-1학기 제작 반영</span></div>
+    <div><b>수업향상관리위원회</b><span>과목별 CQI·강의평가 환류, 우수 강의 선정</span></div>
+    <div><b>자체평가위원회</b><span>지표별 달성률 평가, 개선 권고</span></div>
+   </div>
+  </div>
+  <p class="cap">출처: 실행계획서(2026. 5.) 4. 성과관리 계획 · 4.1 조직별 역할</p>
+ </div>
+ <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
+</div></section>
+
 
 </div>
 
@@ -613,7 +776,6 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <button type="button" data-tab="basic" class="on">기본 설정</button>
    <button type="button" data-tab="report">방문 결과보고</button>
    <button type="button" data-tab="photos">스튜디오 사진</button>
-   <button type="button" data-tab="roadmap">향후 일정</button>
   </div>
 
   <div class="apane" data-pane="basic">
@@ -641,11 +803,6 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <div id="admPhotos"><p class="hint">불러오는 중…</p></div>
   </div>
 
-  <div class="apane" data-pane="roadmap" hidden>
-   <div class="asec">향후 사업일정 <small>위에서부터 표시</small></div>
-   <div id="admRoad"></div>
-   <button type="button" id="admRoadAdd" class="addrow">+ 일정 추가</button>
-  </div>
 
   <button type="button" id="admSave" class="admsave">저장</button>
   <p class="hint" id="admMsg"></p>
@@ -752,6 +909,7 @@ function md(src) {
 var ROAD_STATUS = { done: '완료', doing: '진행 중', plan: '예정' };
 function renderRoadmap() {
   var el = document.getElementById('roadmap'), list = SETTINGS.roadmap || [];
+  if (!el) return;
   if (!list.length) { el.innerHTML = '<p class="empty">워크숍 당일 게시될 예정입니다.</p>'; return; }
   el.innerHTML = '<ol class="tl">' + list.map(function (x) {
     var st = ROAD_STATUS[x.status] ? x.status : 'plan';
@@ -843,7 +1001,7 @@ lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = tru
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
   /* 향후 일정 편집 */
-  var road = document.getElementById('admRoad');
+  var road = document.getElementById('admRoad') || document.createElement('div');
   function roadRow(x) {
     x = x || {};
     var d = document.createElement('div'); d.className = 'rrow';
@@ -859,7 +1017,7 @@ lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = tru
     });
     road.appendChild(d);
   }
-  document.getElementById('admRoadAdd').addEventListener('click', function () { roadRow(); });
+  var rab = document.getElementById('admRoadAdd'); if (rab) rab.addEventListener('click', function () { roadRow(); });
   function readRoad() {
     return Array.prototype.map.call(road.querySelectorAll('.rrow'), function (d) {
       return { when: d.querySelector('.r-when').value.trim(), status: d.querySelector('.r-st').value, title: d.querySelector('.r-title').value.trim(), desc: d.querySelector('.r-desc').value.trim(), owner: d.querySelector('.r-owner').value.trim() };
@@ -875,7 +1033,7 @@ lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = tru
     document.getElementById('admTeum').value = PASSWORDS.teum || '';
     document.getElementById('admNotice').value = SETTINGS.notice || '';
     document.getElementById('admReport').value = SETTINGS.report || '';
-    road.innerHTML = ''; (SETTINGS.roadmap || []).forEach(roadRow); if (!SETTINGS.roadmap.length) roadRow();
+    road.innerHTML = ''; (SETTINGS.roadmap || []).forEach(roadRow);
     showTab('basic'); adm.hidden = false;
   }
   function close() { adm.hidden = true; }
@@ -888,7 +1046,7 @@ lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = tru
     var sched = {};
     SCHED.forEach(function (x) { var v = document.getElementById('sch_' + x[0]).value.trim(); sched[x[0]] = (v === SCHED_DEFAULT[x[0]]) ? '' : v; });
     var body = { pin: pin(), teum: document.getElementById('admTeum').value.trim(), notice: document.getElementById('admNotice').value.trim(), schedule: sched,
-      report: document.getElementById('admReport').value, roadmap: readRoad() };
+      report: document.getElementById('admReport').value };
     saveBtn.disabled = true;
     fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
