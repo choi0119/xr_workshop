@@ -103,7 +103,7 @@ a { color:inherit; }
 .pcard { margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border-radius:10px; padding:10px 14px; font-size:15px; }
 .pcard b { font-weight:800; }
 .pcard a { display:inline-flex; align-items:center; height:38px; padding:0 14px; border-radius:19px; background:var(--c); color:#fff; font-weight:800; text-decoration:none; white-space:nowrap; }
-.toc a .hot { font-style:normal; font-size:12.5px; font-weight:800; color:#d11a2a; margin-left:8px; white-space:nowrap; }
+.tocg > a .hot { font-style:normal; font-size:12.5px; font-weight:800; color:#d11a2a; margin-left:8px; white-space:nowrap; }
 .alert { display:block; text-decoration:none; background:#d11a2a; color:#fff; border-radius:14px; padding:15px 18px; box-shadow:0 2px 8px rgba(209,26,42,.25); }
 .alert b { display:block; font-size:16.5px; line-height:1.45; }
 .alert span { display:block; font-size:13.5px; margin-top:4px; opacity:.9; font-weight:700; }
@@ -250,12 +250,57 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 .cover h1 { position:relative; font-size:34px; font-weight:900; line-height:1.25; margin-top:10px; }
 .cover .d { position:relative; font-size:16px; margin-top:14px; }
 .toc { display:grid; grid-template-columns:1fr; gap:8px; }
-.toc a { display:flex; align-items:center; gap:12px; background:#fff; border-radius:12px; padding:14px 16px; font-size:16px; font-weight:700; text-decoration:none; }
-.toc a span { color:var(--c); font-weight:900; white-space:nowrap; min-width:24px; }
-.toc a i { margin-left:auto; color:#c9bfc1; font-style:normal; }
+.tocg > a { display:flex; align-items:center; gap:12px; background:#fff; border-radius:12px; padding:14px 16px; font-size:16px; font-weight:700; text-decoration:none; }
+.tocg > a span { color:var(--c); font-weight:900; white-space:nowrap; min-width:24px; }
+.tocg > a i { margin-left:auto; color:#c9bfc1; font-style:normal; }
 .swipe { text-align:center; font-size:13px; color:var(--mute); margin-top:4px; }
 .foot { margin-top:18px; padding:0 18px; font-size:12.5px; color:var(--mute); display:flex; justify-content:space-between; }
 .foot b { color:var(--c); }
+/* column groups (mobile: flattened) */
+.col { display:contents; }
+.mo2 { order:2; } .mo3 { order:3; }
+.clbl { display:none; font-size:13px; font-weight:800; color:var(--c); letter-spacing:.04em; padding:0 2px; margin-bottom:-6px; }
+.tocg { display:grid; gap:8px; }
+.toc .tochead { margin:2px 2px 0; }
+.em-box { margin-top:6px; }
+/* head buttons */
+.hbtns { position:relative; display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+.hbtn { display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 16px; border-radius:20px; background:#fff; color:var(--c); font-size:14.5px; font-weight:800; text-decoration:none; white-space:nowrap; }
+.hbtn svg { width:17px; height:17px; }
+.hbtn.o { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); }
+/* slide viewer */
+.lbl small, .lbl .pc { float:right; font-weight:700; color:var(--mute); letter-spacing:0; font-size:12.5px; }
+.vc b { color:var(--c); }
+.vwrap { position:relative; }
+.vtrack { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; border-radius:10px; background:#1d1d1f; touch-action:pan-x pan-y; }
+.vtrack::-webkit-scrollbar { display:none; }
+.vs { flex:0 0 100%; scroll-snap-align:center; aspect-ratio:1467 / 825; display:flex; align-items:center; justify-content:center; }
+.vs img { display:block; width:100%; height:100%; object-fit:contain; }
+.vbtn { position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:var(--c); font-size:24px; font-weight:700; line-height:1; box-shadow:0 2px 8px rgba(0,0,0,.2); cursor:pointer; }
+.vbtn:disabled { opacity:0; pointer-events:none; }
+.vprev { left:8px; } .vnext { right:8px; }
+.vbar { display:flex; align-items:center; gap:12px; margin-top:10px; }
+.vprog { flex:1; height:4px; border-radius:2px; background:#eee3e5; overflow:hidden; }
+.vprog i { display:block; height:100%; width:0; background:var(--c); transition:width .2s; }
+.vfs { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px; border:0; border-radius:18px; background:var(--c); color:#fff; font:inherit; font-size:13.5px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.vfs svg { width:16px; height:16px; }
+.fsv { position:fixed; inset:0; z-index:90; background:#111; display:flex; flex-direction:column; }
+.fsv[hidden] { display:none; }
+.fsv .vwrap { flex:1; min-height:0; }
+.fsv .vtrack { height:100%; border-radius:0; background:#111; }
+.fsv .vs { aspect-ratio:auto; height:100%; }
+.fsv .vbtn { width:56px; height:56px; font-size:32px; background:rgba(255,255,255,.18); color:#fff; box-shadow:none; }
+.fsv .vprev { left:16px; } .fsv .vnext { right:16px; }
+.fsbar { display:flex; justify-content:space-between; align-items:center; padding:10px 18px calc(10px + env(safe-area-inset-bottom)); color:#ddd; font-size:15px; }
+.fsbar .vc b { color:#fff; }
+.fsx { height:36px; padding:0 16px; border:0; border-radius:18px; background:rgba(255,255,255,.16); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+/* course table */
+.ctab > div { display:grid; grid-template-columns:28% 1fr; gap:4px 10px; padding:10px 0; border-bottom:1px solid #f0eaeb; font-size:13.5px; line-height:1.5; align-items:center; }
+.ctab > div > span:first-child { color:var(--sub); font-weight:700; }
+.ctab > div > span:last-child { color:var(--c); font-weight:700; grid-column:2; }
+.ctab .kh { padding:4px 0 6px; border-bottom:2px solid var(--c); font-size:11.5px; }
+.ctab .kh span { color:var(--mute) !important; font-weight:700; }
+.ctab .kh span:last-child { display:none; }
 /* remaining-tasks slides */
 .kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .kpis div { background:#fff; border-radius:12px; padding:13px 14px; display:flex; gap:10px; align-items:center; }
@@ -309,23 +354,27 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
   .head h2 { font-size:36px; }
   .head .s { font-size:17px; }
   .head .k { font-size:14px; }
-  .body { display:block; columns:2; column-gap:18px; padding:22px 28px 0; }
-  .body > * { break-inside:avoid; margin-bottom:16px; }
-  .body > .alert, .body > .cnotice, .body > .cap, .body > .notice, .body > .kpis, .body > .wfull { column-span:all; }
+  .body { padding:22px 28px 0; gap:16px; }
+  .body.two { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; align-items:start; }
+  .body.two > :not(.col) { grid-column:1 / -1; }
+  .col { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .clbl { display:block; }
+  .mo2, .mo3 { order:0; }
   .box { padding:22px 24px; border-radius:16px; }
   .txt { font-size:16px; }
   .kv { font-size:16.5px; }
   .foot { padding:0 30px; font-size:13px; }
-  .card.wide .body, .card.one .body { columns:1; }
   /* cover */
   .cover .head { padding:64px 48px 48px; }
   .cover h1 { font-size:46px; }
   .cover .d { font-size:18px; }
-  .cover .body { columns:1; }
-  .toc { grid-template-columns:1fr 1fr; column-gap:12px; }
-  .toc .tochead { grid-column:1 / -1; }
+  .toc { grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .tocg { gap:10px; }
   /* talk deck */
-  .deck { grid-template-columns:1fr 1fr; gap:12px; }
+  .vbtn { width:52px; height:52px; font-size:30px; }
+  .ctab > div { grid-template-columns:18% 1fr 14%; font-size:15px; }
+  .ctab > div > span:last-child { grid-column:auto; }
+  .ctab .kh span:last-child { display:inline; }
   .gallery { grid-template-columns:repeat(3, 1fr); gap:14px; }
   .md { font-size:16px; }
   #roster { grid-template-columns:repeat(4, 1fr); }
@@ -374,6 +423,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 </head>
 <body>
 <div class="stgbar" id="stgbar" hidden>스테이징(검수용) · 실제 참가자에게 보이지 않는 화면입니다</div>
+<div class="fsv" id="fsv" hidden><div class="vwrap"><div class="vtrack"><div class="vs"><img src="img/talk1/p-01.jpg" alt="발표자료 1쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-02.jpg" alt="발표자료 2쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-03.jpg" alt="발표자료 3쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-04.jpg" alt="발표자료 4쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-05.jpg" alt="발표자료 5쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-06.jpg" alt="발표자료 6쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-07.jpg" alt="발표자료 7쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-08.jpg" alt="발표자료 8쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-09.jpg" alt="발표자료 9쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-10.jpg" alt="발표자료 10쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-11.jpg" alt="발표자료 11쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-12.jpg" alt="발표자료 12쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-13.jpg" alt="발표자료 13쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-14.jpg" alt="발표자료 14쪽" loading="lazy"></div></div><button type="button" class="vbtn vprev" aria-label="이전 장표">‹</button><button type="button" class="vbtn vnext" aria-label="다음 장표">›</button></div><div class="fsbar"><span class="vc"><b class="vcur">1</b> / 14</span><button type="button" class="fsx">닫기 ✕</button></div></div>
 <div class="track" id="track">
 
 <!-- 00 표지 -->
@@ -388,23 +438,27 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
  <div class="body">
   <div class="cnotice" id="cnotice" hidden><b>일정 변경 안내</b><span id="cnoticeText"></span></div>
   <nav class="toc" aria-label="목차">
-   <a href="#s1"><span>01</span>버스 탑승 안내<em class="hot">버스 탑승 후 탑승완료 체크</em><i>›</i></a>
-   <a href="#s2"><span>02</span>12. 3.(목) 중식 안내<i>›</i></a>
-   <a href="#s3"><span>03</span>부서별 워크숍 장소 안내<i>›</i></a>
-   <a href="#s4"><span>04</span>아르떼뮤지엄 부산 안내<i>›</i></a>
-   <a href="#s5"><span>05</span>숙소 안내<i>›</i></a>
-   <a href="#s6"><span>06</span>12. 3.(목) 석식 안내<i>›</i></a>
-   <a href="#s7"><span>07</span>12. 4.(금) 중식 안내<i>›</i></a>
-   <div class="tochead">12. 4.(금) 전체 합동 워크숍</div>
-   <a href="#s8"><span>08</span>발표 1 · XR 공학교육 교수설계모형<i>›</i></a>
-   <a href="#s9"><span>09</span>발표 2 · 부산디지털대학교 방문 결과<i>›</i></a>
-   <a href="#s10"><span>10</span>스튜디오 투어 사진<i>›</i></a>
-   <a href="#s11"><span>11</span>향후 추진 일정<i>›</i></a>
-   <a href="#s12"><span>12</span>성과지표 점검과 부서별 과제<i>›</i></a>
+   <div class="tocg">
+    <div class="tochead">12. 3.(목) 워크숍 안내</div>
+    <a href="#s1"><span>01</span>버스 탑승 안내<em class="hot">버스 탑승 후 탑승완료 체크</em><i>›</i></a>
+    <a href="#s2"><span>02</span>12. 3.(목) 중식 안내<i>›</i></a>
+    <a href="#s3"><span>03</span>부서별 워크숍 장소 안내<i>›</i></a>
+    <a href="#s4"><span>04</span>아르떼뮤지엄 부산 안내<i>›</i></a>
+    <a href="#s5"><span>05</span>숙소 안내<i>›</i></a>
+    <a href="#s6"><span>06</span>12. 3.(목) 석식 안내<i>›</i></a>
+    <a href="#s7"><span>07</span>12. 4.(금) 중식 안내<i>›</i></a>
+   </div>
+   <div class="tocg">
+    <div class="tochead">12. 4.(금) 전체 합동 워크숍</div>
+    <a href="#s8"><span>08</span>발표 1 · XR 공학교육 교수설계모형<i>›</i></a>
+    <a href="#s9"><span>09</span>발표 2 · 부산디지털대학교 방문 결과<i>›</i></a>
+    <a href="#s10"><span>10</span>향후 추진 일정<i>›</i></a>
+    <a href="#s11"><span>11</span>성과지표 점검과 부서별 과제<i>›</i></a>
+    <div class="box em-box"><div class="lbl">비상 연락</div><div class="kv"><dt>기획팀</dt><dd>최동석 <a class="tel" href="tel:01036865210">010-3686-5210</a></dd></div></div>
+   </div>
   </nav>
   <div class="admbtn-wrap"><button type="button" id="admOpen" class="admbtn" aria-label="관리자 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="swipe">좌우로 넘기거나 목차를 눌러 확인하시기 바랍니다.</div>
-  <div class="box"><div class="lbl">비상 연락</div><div class="kv"><dt>기획팀</dt><dd>최동석 <a class="tel" href="tel:01036865210">010-3686-5210</a></dd></div></div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -412,8 +466,10 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 01 버스 -->
 <section class="slide" id="s1"><div class="card">
  <div class="head"><div class="no">01</div><div class="k">워크숍 안내</div><h2>버스 탑승 안내</h2><div class="s">12. 3.(목)</div></div>
- <div class="body">
+ <div class="body two">
   <a class="alert" href="#checkin" id="gocheck"><b>버스에 탑승하면 반드시 ‘탑승 완료’를 눌러 주시기 바랍니다.</b><span>탑승 완료 체크로 바로 이동 ›</span></a>
+<div class="col">
+  <div class="clbl">차량 정보 · 탑승 확인</div>
   <div class="photo"><img src="img/bus.jpg" alt="태백고속관광 빨간색 대형버스" loading="lazy"></div>
   <div class="box">
    <dl class="kv">
@@ -422,6 +478,27 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>기사</dt><dd><a class="tel" href="tel:01035982797">010-3598-2797</a></dd>
    </dl>
   </div>
+  <div class="box chk mo2" id="checkin">
+   <div class="lbl">탑승 완료 체크</div>
+   <div class="stages" role="tablist">
+    <button type="button" data-stage="busan"><span data-s="bus1">11:40</span> 부산역</button>
+    <button type="button" data-stage="gaegeum"><span data-s="bus2">15:00</span> 워크숍 후</button>
+    <button type="button" data-stage="arte"><span data-s="bus3">17:10</span> 아르떼뮤지엄</button>
+   </div>
+   <label class="sel"><span>본인 이름</span>
+    <select id="me"><option value="">이름을 선택하세요</option></select>
+   </label>
+   <div class="act">
+    <button type="button" id="board" class="boardbtn" disabled>탑승 완료</button>
+    <div class="count"><b id="cnt">0</b><span>/ <i id="tot">19</i>명 탑승</span></div>
+   </div>
+   <p class="hint" id="hint">본인 이름을 선택한 뒤 버스에 탑승하면 버튼을 눌러 주시기 바랍니다.</p>
+   <details class="roster"><summary>탑승 현황 명단 보기</summary><p class="hint" style="margin-top:8px">이름을 누르면 연락처와 전화 걸기 버튼이 표시됩니다.</p><div id="pcard" class="pcard" hidden></div><div id="roster"></div></details>
+  </div>
+
+  <div class="notice mo3">버스 위치 확인이 어려운 경우 기사님께 연락하시기 바랍니다. <a class="tel" href="tel:01035982797">☎ 010-3598-2797</a></div>
+</div><div class="col">
+  <div class="clbl">탑승 일정</div>
   <div class="box">
    <div><span class="time"><span data-s="bus1">11:40</span></span><span class="stitle">부산역 집결</span></div>
    <p class="txt" style="margin:6px 0 10px">KTX 하차 후 <b>부산역 광장 좌측 4번 출구</b>(도시철도 1호선 방면)에서 탑승</p>
@@ -443,25 +520,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <p class="txt" style="margin-top:6px">관람 후 <b><span data-s="bus3">17:10</span>까지</b> 하차했던 장소에서 버스에 탑승하시기 바랍니다. (숙소로 이동)</p>
   </div>
 
-  <div class="box chk" id="checkin">
-   <div class="lbl">탑승 완료 체크</div>
-   <div class="stages" role="tablist">
-    <button type="button" data-stage="busan"><span data-s="bus1">11:40</span> 부산역</button>
-    <button type="button" data-stage="gaegeum"><span data-s="bus2">15:00</span> 워크숍 후</button>
-    <button type="button" data-stage="arte"><span data-s="bus3">17:10</span> 아르떼뮤지엄</button>
-   </div>
-   <label class="sel"><span>본인 이름</span>
-    <select id="me"><option value="">이름을 선택하세요</option></select>
-   </label>
-   <div class="act">
-    <button type="button" id="board" class="boardbtn" disabled>탑승 완료</button>
-    <div class="count"><b id="cnt">0</b><span>/ <i id="tot">19</i>명 탑승</span></div>
-   </div>
-   <p class="hint" id="hint">본인 이름을 선택한 뒤 버스에 탑승하면 버튼을 눌러 주시기 바랍니다.</p>
-   <details class="roster"><summary>탑승 현황 명단 보기</summary><p class="hint" style="margin-top:8px">이름을 누르면 연락처와 전화 걸기 버튼이 표시됩니다.</p><div id="pcard" class="pcard" hidden></div><div id="roster"></div></details>
-  </div>
-
-  <div class="notice">버스 위치 확인이 어려운 경우 기사님께 연락하시기 바랍니다. <a class="tel" href="tel:01035982797">☎ 010-3598-2797</a></div>
+</div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -469,7 +528,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 02 3일 중식 -->
 <section class="slide" id="s2"><div class="card">
  <div class="head"><div class="no">02</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 중식 안내</h2><div class="s"><span data-s="lunch1">12:00 ~ 13:00</span></div></div>
- <div class="body">
+ <div class="body two">
+<div class="col">
   <div class="photo"><img src="img/lunch1.jpg" alt="불끈낙지보쌈 개금점 외관" loading="lazy"></div>
   <div class="box">
    <div class="big">불끈낙지보쌈 개금점</div>
@@ -477,10 +537,12 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>메뉴</dt><dd>불끈낙지스페셜</dd>
     <dt>전화</dt><dd><a class="tel" href="tel:0518967900">051-896-7900</a></dd>
    </dl>
-   <div class="menuimg"><img src="img/menu_lunch1.jpg" alt="불끈낙지스페셜 메뉴 사진" loading="lazy"></div>
   </div>
+</div><div class="col">
   <div class="map"><a href="img/map_lunch1.png" target="_blank" rel="noopener"><img src="img/map_lunch1.png" alt="불끈낙지보쌈 개금점 약도" loading="lazy"></a><span class="pin" style="left:30.5%;top:50.3%"></span></div>
-  <div class="btns" style="margin-top:0"><a class="btn kakao" href="https://map.kakao.com/link/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div>
+  <div class="btns" style="margin-top:0"><a class="btn kakao" href="https://map.kakao.com/link/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/불끈낙지보쌈 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div>  <div class="box"><div class="lbl">대표 메뉴 · 불끈낙지스페셜</div><div class="menuimg"><img src="img/menu_lunch1.jpg" alt="불끈낙지스페셜 메뉴 사진" loading="lazy"></div></div>
+</div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -488,7 +550,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 03 워크숍 장소 -->
 <section class="slide" id="s3"><div class="card">
  <div class="head"><div class="no">03</div><div class="k">워크숍 안내</div><h2>부서별 워크숍 장소 안내</h2><div class="s">12. 3.(목) <span data-s="ws1">13:30 ~ 15:00</span></div></div>
- <div class="body">
+ <div class="body two">
+<div class="col">
   <div class="box">
    <div class="venue">
     <span class="tag">사업운영팀</span>
@@ -510,6 +573,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <div class="pw"><span>입실 비밀번호</span><b data-pw="teum">추후 안내</b></div>
    </div>
   </div>
+</div><div class="col">
   <div class="box">
    <div class="lbl">개금역 주변 약도</div>
    <div class="map"><a href="img/map_workshop.jpg" target="_blank" rel="noopener"><img src="img/map_workshop.jpg" alt="개금역 주변 워크숍 장소 약도" loading="lazy"></a>
@@ -521,6 +585,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <div class="maprow"><span>르하임스터디카페</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/르하임스터디카페 개금점" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div></div><div class="maprow"><span>모임공간 틈만나면</span><div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/모임공간 틈만나면 개금" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div></div>
   </div>
   <div class="notice">워크숍 종료 후 <b><span data-s="bus2">15:00</span> 개금역 1번 출구</b>에서 버스에 탑승하시기 바랍니다.</div>
+</div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -528,14 +593,16 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 04 아르떼뮤지엄 -->
 <section class="slide" id="s4"><div class="card">
  <div class="head"><div class="no">04</div><div class="k">워크숍 안내</div><h2>아르떼뮤지엄 부산</h2><div class="s">12. 3.(목) <span data-s="arte">15:40 ~ 17:10</span></div></div>
- <div class="body">
+ <div class="body two">
   <figure class="vid"><div class="video" style="padding-top:31%;background-image:url(img/arte_xmas.jpg)"><iframe src="https://player.vimeo.com/video/1231516112?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1" title="TROPICAL CHRISTMAS" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
    <figcaption><b>HOLIDAY SPECIAL</b> 크리스마스 시즌 한정 연출(11. 28. ~ 12. 27.)</figcaption></figure>
+<div class="col">
   <figure class="vid"><div class="video" style="background-image:url(img/arte_waterfall.jpg)"><iframe src="https://player.vimeo.com/video/1092966600?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1" title="WATERFALL INFINITE" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
    <figcaption><b>WATERFALL INFINITE</b> 무한히 펼쳐진 폭포로 가득 찬 초현실 공간</figcaption></figure>
   <figure class="vid"><div class="video" style="background-image:url(img/arte_beach.jpg)"><iframe src="https://player.vimeo.com/video/1092971514?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1" title="STARRY BEACH" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
    <figcaption><b>STARRY BEACH</b> 온전히 바다로만 채워진 공간</figcaption></figure>
   <p class="cap" style="margin-top:-4px">영상 출처: 아르떼뮤지엄 부산 공식 홈페이지</p>
+</div><div class="col">
   <div class="box"><p class="txt">영상·음향·공간 연출을 결합한 몰입형 미디어아트 상설 전시관으로, 완성된 실감콘텐츠의 공간 연출 방식과 관람객 경험 구성을 현장에서 체험·분석합니다.</p></div>
   <div class="lbl" style="margin:4px 2px -2px">주요 전시</div>
   <div class="ex">
@@ -552,7 +619,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>운영</dt><dd>10:00 ~ 20:00 (입장 마감 19:00)</dd>
    </dl>
    <div class="btns"><a class="btn g" href="https://kr.artemuseum.com/busan" target="_blank" rel="noopener">공식 홈페이지</a></div>
-  </div>
+  </div></div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -560,8 +628,10 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 05 숙소 -->
 <section class="slide" id="s5"><div class="card">
  <div class="head"><div class="no">05</div><div class="k">워크숍 안내</div><h2>숙소 안내</h2><div class="s">12. 3.(목) ~ 12. 4.(금)</div></div>
- <div class="body">
+ <div class="body two">
+<div class="col">
   <div class="photo"><img src="img/hotel.jpg" alt="라마다 앙코르 바이 윈덤 부산 해운대 코너 스위트 객실" loading="lazy"></div>
+</div><div class="col">
   <div class="box">
    <div class="big">라마다 앙코르 바이 윈덤<br>부산 해운대</div>
    <dl class="kv" style="margin-top:14px">
@@ -578,7 +648,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>체크아웃</dt><dd>12. 4.(금) <span data-s="checkout">11:00</span>까지</dd>
    </dl>
   </div>
-  <div class="notice">합동 워크숍 시간과 체크아웃 시간이 겹치므로 <b>워크숍 전 짐 정리</b>를 부탁드립니다.</div>
+  <div class="notice">합동 워크숍 시간과 체크아웃 시간이 겹치므로 <b>워크숍 전 짐 정리</b>를 부탁드립니다.</div></div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -586,7 +657,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 06 석식 -->
 <section class="slide" id="s6"><div class="card">
  <div class="head"><div class="no">06</div><div class="k">워크숍 안내</div><h2>12. 3.(목) 석식 안내</h2><div class="s"><span data-s="dinner">18:30 ~ 20:30</span></div></div>
- <div class="body">
+ <div class="body two">
+<div class="col">
   <div class="photo"><img src="img/dinner.jpg" alt="해운대박선장 외관" loading="lazy"></div>
   <div class="box">
    <div class="big">해운대박선장</div>
@@ -596,6 +668,7 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>이동</dt><dd>호텔에서 도보 약 8분</dd>
    </dl>
   </div>
+</div><div class="col">
   <div class="map"><a href="img/map_dinner.jpg" target="_blank" rel="noopener"><img src="img/map_dinner.jpg" alt="호텔에서 해운대박선장까지 도보 경로" loading="lazy"></a></div>
   <div class="box">
    <div class="lbl">가는 길</div>
@@ -605,7 +678,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <li>해운대플랫폼 옆길을 따라 북쪽으로 직진 후 도착</li>
    </ol>
    <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/해운대박선장" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/해운대박선장" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div>
-  </div>
+  </div></div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
@@ -613,7 +687,8 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 <!-- 07 4일 중식 -->
 <section class="slide" id="s7"><div class="card">
  <div class="head"><div class="no">07</div><div class="k">워크숍 안내</div><h2>12. 4.(금) 중식 안내</h2><div class="s"><span data-s="lunch2">12:00 ~ 13:00</span></div></div>
- <div class="body">
+ <div class="body two">
+<div class="col">
   <div class="photo"><img src="img/lunch2.jpg" alt="속씨원한 대구탕 해운대점 외관" loading="lazy"></div>
   <div class="box">
    <div class="big">속씨원한 대구탕 해운대점</div>
@@ -623,30 +698,33 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
     <dt>이동</dt><dd>호텔에서 도보 이동</dd>
    </dl>
   </div>
+</div><div class="col">
   <div class="map"><a href="img/map_lunch2.jpg" target="_blank" rel="noopener"><img src="img/map_lunch2.jpg" alt="호텔에서 속씨원한 대구탕까지 도보 경로" loading="lazy"></a></div>
   <div class="box">
    <div class="lbl">가는 길</div>
    <p class="txt">호텔(오른쪽 위 출발)에서 지도의 파란 경로를 따라 남서쪽 방향으로 직진하면 식당(왼쪽 아래 도착)에 도착합니다.</p>
    <div class="btns"><a class="btn kakao" href="https://map.kakao.com/link/search/속씨원한대구탕 해운대" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.kakao.com&amp;sz=64" alt="" onerror="this.remove()">카카오맵</a><a class="btn naver" href="https://map.naver.com/p/search/속씨원한대구탕 해운대" target="_blank" rel="noopener"><img class="fav" src="https://www.google.com/s2/favicons?domain=map.naver.com&amp;sz=64" alt="" onerror="this.remove()">네이버 지도</a></div>
-  </div>
+  </div></div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
 <!-- 08 합동 워크숍 · 발표 1 -->
 <section class="slide" id="s8"><div class="card">
- <div class="head"><div class="no">08</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 1</div><h2>XR 기반 사이버대학<br>공학교육 교수설계모형 개발</h2><div class="s">교수학습혁신센터 이은택</div></div>
- <div class="body">
-  <div class="box">
-   <div class="lbl">오늘 검토해 주실 관점</div>
-   <p class="txt">절차적 모형(ADDIE 5단계 × 세부 4단계)의 단계별 주요 활동·주체·산출물을 중심으로 아래 사항을 검토합니다.</p>
-   <ul class="bul">
-    <li>세부 단계 구성의 타당성과 적용 어려움</li>
-    <li>세부 단계별 주요 활동 내용과 주체, 단계별 산출물</li>
-    <li>단계 명칭과 단계 간 관계의 이해 용이성</li>
-    <li>PC·모바일 환경과 기관의 인력·기술·예산 여건에서의 구현·운영 가능성</li>
-   </ul>
+ <div class="head"><div class="no">08</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 1</div><h2>XR 기반 사이버대학<br>공학교육 교수설계모형 개발</h2><div class="s">교수학습혁신센터 이은택</div><div class="hbtns"><a class="hbtn" href="files/XR_공학교육_교수설계모형_이은택.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>PDF 다운로드</a><a class="hbtn o" href="files/XR_공학교육_교수설계모형_이은택.pdf" target="_blank" rel="noopener">새 창에서 보기</a></div></div>
+ <div class="body two">
+  <div class="box viewer" id="deck">
+   <div class="lbl">발표자료 <small class="vc"><b class="vcur">1</b> / 14</small></div>
+   <div class="vwrap">
+    <div class="vtrack"><div class="vs"><img src="img/talk1/p-01.jpg" alt="발표자료 1쪽" loading="eager"></div><div class="vs"><img src="img/talk1/p-02.jpg" alt="발표자료 2쪽" loading="eager"></div><div class="vs"><img src="img/talk1/p-03.jpg" alt="발표자료 3쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-04.jpg" alt="발표자료 4쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-05.jpg" alt="발표자료 5쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-06.jpg" alt="발표자료 6쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-07.jpg" alt="발표자료 7쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-08.jpg" alt="발표자료 8쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-09.jpg" alt="발표자료 9쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-10.jpg" alt="발표자료 10쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-11.jpg" alt="발표자료 11쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-12.jpg" alt="발표자료 12쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-13.jpg" alt="발표자료 13쪽" loading="lazy"></div><div class="vs"><img src="img/talk1/p-14.jpg" alt="발표자료 14쪽" loading="lazy"></div></div>
+    <button type="button" class="vbtn vprev" aria-label="이전 장표">‹</button><button type="button" class="vbtn vnext" aria-label="다음 장표">›</button>
+   </div>
+   <div class="vbar"><div class="vprog"><i></i></div><button type="button" class="vfs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체화면</button></div>
+   <p class="hint" style="margin-top:6px">좌우로 밀거나 버튼을 눌러 넘길 수 있습니다. 전체화면에서는 키보드 ←·→ 키를 사용할 수 있습니다.</p>
   </div>
+<div class="col">
+  <div class="clbl">연구 개요</div>
   <div class="box">
    <div class="lbl">연구 배경과 목적</div>
    <div class="bg3">
@@ -660,40 +738,46 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
    <div class="lbl">연구 절차</div>
    <ol class="steps2"><li class=""><em>9–10월</em><b>문헌분석</b><span>설계원리·지침, ADDIE 절차 구성</span></li><li class=""><em>10월 1주</em><b>FGI(실무진 회의)</b><span>원리·지침의 현장 적합도 검토</span></li><li class=""><em>10월 2주</em><b>내부 교직원 검토 1차</b><span>타당도·중요도·실행 가능성 검토</span></li><li class=""><em>10월 3–4주</em><b>1차 델파이</b><span>원리·지침 타당성, 수정 의견 수렴</span></li><li class=""><em>11월 1주</em><b>FGI(실무진 회의)</b><span>1차 결과 공유, 수정 방향 논의</span></li><li class=""><em>11월 2–3주</em><b>2차 델파이</b><span>원리·지침 재검토, 모형 타당성</span></li><li class="now"><em>12월 1주</em><b>내부 교직원 검토 2차</b><span>절차적 모형 정성 검토</span><u>오늘</u></li><li class=""><em>12월 2–3주</em><b>3차 델파이</b><span>최종 원리·지침과 모형 검토</span></li><li class=""><em>1월 · 2월</em><b>연구 결과 종합 발표</b><span>최종 보고서 작성, 연구 공유</span></li></ol>
   </div>
+</div><div class="col">
+  <div class="clbl">오늘 검토 사항</div>
+  <div class="box">
+   <div class="lbl">오늘 검토해 주실 관점</div>
+   <p class="txt">절차적 모형(ADDIE 5단계 × 세부 4단계)의 단계별 주요 활동·주체·산출물을 중심으로 아래 사항을 검토합니다.</p>
+   <ul class="bul">
+    <li>세부 단계 구성의 타당성과 적용 어려움</li>
+    <li>세부 단계별 주요 활동 내용과 주체, 단계별 산출물</li>
+    <li>단계 명칭과 단계 간 관계의 이해 용이성</li>
+    <li>PC·모바일 환경과 기관의 인력·기술·예산 여건에서의 구현·운영 가능성</li>
+   </ul>
+  </div>
   <div class="box">
    <div class="lbl">XR 기반 공학교육 설계원리 11</div>
    <div class="prs"><details class="pr"><summary><i>01</i><span>교육적 필요성의 원리</span></summary><p>XR은 학습목표·과제 특성, 실제 실습의 제약, 원격 학습 여건, 대체 매체의 효과와 비용을 검토해 필요성과 적용 가능성이 확인될 때 선택합니다.</p></details><details class="pr"><summary><i>02</i><span>학습목표–활동–평가의 일관성 원리</span></summary><p>학습목표별 수행과 평가기준을 명확히 하고 이에 맞는 XR 활동·과제를 설계해, 원격 환경에서도 목표 달성의 증거를 확인합니다.</p></details><details class="pr"><summary><i>03</i><span>실제적 현장성의 원리</span></summary><p>공학 현장의 문제, 작업·안전 절차, 판단 지점과 물리적 반응을 교육적으로 재구성하고 전문가 검토로 정확성을 확보합니다.</p></details><details class="pr"><summary><i>04</i><span>학습목표에 따른 XR 특성 활용의 원리</span></summary><p>실재감·공간성·행위주도성·체화 등 XR 특성을 목표에 맞게 선택해 이해·탐색·판단·조작을 촉진합니다.</p></details><details class="pr"><summary><i>05</i><span>실제 수행에 대응하는 연습과 전이의 원리</span></summary><p>목표 직무의 선택·조작·판단을 반복 연습하고, 가상 수행과 실제 작업의 차이를 이해해 실제 수행으로 전이합니다.</p></details><details class="pr"><summary><i>06</i><span>단계적 지원과 성찰의 원리</span></summary><p>사전 준비–안내된 연습–독립 수행–사후 성찰을 잇고, 수준에 따라 지원을 조절하며 원격에서도 피드백을 받게 합니다.</p></details><details class="pr"><summary><i>07</i><span>수행과정 기반 피드백과 평가의 원리</span></summary><p>선택·조작·판단·오류를 수행과정에서 평가하고 재수행 기회를 주며, 시스템과 교수자·튜터의 역할을 나눕니다.</p></details><details class="pr"><summary><i>08</i><span>보편적 접근성과 동등한 학습 기회의 원리</span></summary><p>기기·네트워크, 디지털 역량, 신체적 특성과 관계없이 참여·평가받도록 접근 가능한 환경과 대체 활동을 제공합니다.</p></details><details class="pr"><summary><i>09</i><span>인지부하 관리와 신체적 안전의 원리</span></summary><p>XR 조작에 따른 불필요한 인지부하를 줄이고 사이버멀미·피로·신체적 위험을 예방·관리합니다.</p></details><details class="pr"><summary><i>10</i><span>교수자·교수설계자·기술 전문가 협업과 수정 가능성의 원리</span></summary><p>역할을 분담해 설계·검증에 협력하고, 콘텐츠를 수정·운영할 수 있는 지원체계를 마련합니다.</p></details><details class="pr"><summary><i>11</i><span>지속가능한 운영과 데이터 환류의 원리</span></summary><p>운영기간 전체의 비용·인력·기술지원·데이터 관리를 고려하고, 학습성과와 이용 경험으로 콘텐츠와 수업을 개선합니다.</p></details></div>
   </div>
-  <div class="box">
-   <div class="lbl">발표자료</div>
-   <div class="deck"><a href="img/talk1/p-01.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-01.jpg" alt="발표자료 1쪽" loading="lazy"></a><a href="img/talk1/p-02.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-02.jpg" alt="발표자료 2쪽" loading="lazy"></a><a href="img/talk1/p-03.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-03.jpg" alt="발표자료 3쪽" loading="lazy"></a><a href="img/talk1/p-04.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-04.jpg" alt="발표자료 4쪽" loading="lazy"></a><a href="img/talk1/p-05.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-05.jpg" alt="발표자료 5쪽" loading="lazy"></a><a href="img/talk1/p-06.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-06.jpg" alt="발표자료 6쪽" loading="lazy"></a><a href="img/talk1/p-07.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-07.jpg" alt="발표자료 7쪽" loading="lazy"></a><a href="img/talk1/p-08.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-08.jpg" alt="발표자료 8쪽" loading="lazy"></a><a href="img/talk1/p-09.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-09.jpg" alt="발표자료 9쪽" loading="lazy"></a><a href="img/talk1/p-10.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-10.jpg" alt="발표자료 10쪽" loading="lazy"></a><a href="img/talk1/p-11.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-11.jpg" alt="발표자료 11쪽" loading="lazy"></a><a href="img/talk1/p-12.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-12.jpg" alt="발표자료 12쪽" loading="lazy"></a><a href="img/talk1/p-13.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-13.jpg" alt="발표자료 13쪽" loading="lazy"></a><a href="img/talk1/p-14.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-14.jpg" alt="발표자료 14쪽" loading="lazy"></a></div>
-   <div class="btns"><a class="btn p" href="files/XR_공학교육_교수설계모형_이은택.pdf" target="_blank" rel="noopener">PDF 원본 보기</a></div>
-  </div>
+</div>
+
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
 <!-- 09 발표 2 · 방문 결과보고 -->
 <section class="slide" id="s9"><div class="card one">
- <div class="head"><div class="no">09</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>부산디지털대학교<br>방문 결과보고</h2><div class="s">사업운영팀</div></div>
+ <div class="head"><div class="no">09</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>부산디지털대학교<br>방문 결과보고</h2><div class="s">사업운영팀 · 12. 3.(목) 방문</div></div>
  <div class="body">
   <div class="box md" id="reportMd"><p class="empty">워크숍 당일 게시될 예정입니다.</p></div>
+  <div class="box">
+   <div class="lbl">스튜디오 투어 <small id="photoCount" class="pc">사진</small></div>
+   <div class="gallery" id="gallery"><p class="empty">사진이 등록되면 이곳에 표시됩니다.</p></div>
+  </div>
  </div>
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
-<!-- 10 스튜디오 투어 -->
-<section class="slide" id="s10"><div class="card one">
- <div class="head"><div class="no">10</div><div class="k">12. 3.(목) 부산디지털대학교</div><h2>스튜디오 투어</h2><div class="s" id="photoCount">사진</div></div>
- <div class="body">
-  <div class="gallery" id="gallery"><p class="empty">사진이 등록되면 이곳에 표시됩니다.</p></div>
- </div>
- <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
-</div></section>
 
-<!-- 11 향후 사업일정 -->
-<section class="slide" id="s11"><div class="card wide">
- <div class="head"><div class="no">11</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>향후 추진 일정</h2><div class="s">콘텐츠 제작 이후 남은 업무 · 2026. 12. ~ 2027. 2.</div></div>
+
+<!-- 10 향후 추진 일정 -->
+<section class="slide" id="s10"><div class="card wide">
+ <div class="head"><div class="no">10</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>향후 추진 일정</h2><div class="s">콘텐츠 제작 이후 남은 업무 · 2026. 12. ~ 2027. 2.</div></div>
  <div class="body">
   <div class="kpis">
    <div><b>3</b><span>개월 남은 기간<br><small>12월 · 1월 · 2월</small></span></div>
@@ -703,7 +787,16 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
   </div>
   <div class="box">
    <div class="lbl">세부 업무별 일정 <small class="lg"><span class="sw"></span>추진 기간 <span class="sw now"></span>현재(12월)</small></div>
-   <div class="gantt"><div class="gr gh"><div class="gt">세부 업무</div><div class="gc"><span class="gm">9월</span><span class="gm">10월</span><span class="gm">11월</span><span class="gm now">12월</span><span class="gm">1월</span><span class="gm">2월</span></div></div><div class="gg"><b>A</b>XR·AI 인프라</div><div class="gr"><div class="gt"><i>A3</i>생성형 AI 솔루션 구독·활용<em>8월부터</em></div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gg"><b>B</b>LMS 고도화</div><div class="gr"><div class="gt"><i>B1</i>신규 LMS(Moodle 5.1) 운영 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B2</i>학습분석 시스템 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>다국어 자동 더빙 기능 고도화</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>콘텐츠 요약 서비스 개발</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>2027학년도 1학기 콘텐츠 제작에 활용</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>C</b>XR 콘텐츠 개발·품질</div><div class="gr"><div class="gt"><i>C2</i>교과목 운영</div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C2</i>환류 및 결과보고</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C3</i>학생 대상 강의평가</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>개발자 대상 콘텐츠 모니터링</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>만족도 조사</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>수업향상관리위원회 환류</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>D</b>콘텐츠 운영·확산</div><div class="gr"><div class="gt"><i>D1</i>「냉동 및 공기조화」·「소방설비의 이해」 운영<em>2학기</em></div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D1</i>「스마트 공사감리 및 품질관리」 운영<em>겨울학기</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「우리 집에 필요한 소화기는?」</div><div class="gc"><span class="gb" style="--s:1;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「에어컨·냉난방 문제, 생활 점검 가이드」</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「부실 공사 피하는 법」</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D3</i>지·산·학·관 콘텐츠 수요 확인</div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D3</i>교육 서비스 및 콘텐츠 제공</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div></div>
+   <div class="gantt"><div class="gr gh"><div class="gt">세부 업무</div><div class="gc"><span class="gm">9월</span><span class="gm">10월</span><span class="gm">11월</span><span class="gm now">12월</span><span class="gm">1월</span><span class="gm">2월</span></div></div><div class="gg"><b>A</b>XR·AI 인프라</div><div class="gr"><div class="gt"><i>A3</i>생성형 AI 솔루션 구독·활용<em>8월부터</em></div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gg"><b>B</b>LMS 고도화</div><div class="gr"><div class="gt"><i>B1</i>신규 LMS(Moodle 5.1) 운영 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B2</i>학습분석 시스템 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>다국어 자동 더빙 기능 고도화</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>콘텐츠 요약 서비스 개발</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>2027학년도 1학기 콘텐츠 제작에 활용</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>C</b>XR 콘텐츠 개발·품질</div><div class="gr"><div class="gt"><i>C2</i>교과목 운영</div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C2</i>환류 및 결과보고</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C3</i>학생 대상 강의평가</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>개발자 대상 콘텐츠 모니터링</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>만족도 조사</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>수업향상관리위원회 환류</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>D</b>콘텐츠 운영·확산</div><div class="gr"><div class="gt"><i>D1</i>「냉동 및 공기조화」·「소방설비의 이해」 운영<em>2학기</em></div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D1</i>「스마트 공사감리 및 품질관리」 운영<em>겨울학기</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「화재 예방 및 대응 방법」<em>김백중 교수</em></div><div class="gc"><span class="gb" style="--s:1;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「에어컨 왜 안 시원할까?」<em>백창현 교수</em></div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「안전한 우리 집, 어떻게 만들어질까?」<em>차민수 교수</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D3</i>지·산·학·관 콘텐츠 수요 확인</div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D3</i>교육 서비스 및 콘텐츠 제공</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div></div>
+  </div>
+  <div class="box">
+   <div class="lbl">비교과 운영 과목</div>
+   <div class="ctab">
+    <div class="kh"><span>개발 학부</span><span>과목명</span><span>담당 교수</span></div>
+    <div><span>소방안전학부</span><b>우리가 꼭 알아야 하는 &lt;화재 예방 및 대응 방법&gt;</b><span>김백중 교수</span></div>
+    <div><span>기계제어공학부</span><b>&lt;에어컨 왜 안 시원할까?&gt; 원리부터 고장 진단까지</b><span>백창현 교수</span></div>
+    <div><span>건축공학부</span><b>&lt;안전한 우리 집, 어떻게 만들어질까?&gt; 건축 현장 탐험</b><span>차민수 교수</span></div>
+   </div>
   </div>
   <div class="box">
    <div class="lbl">단계별 핵심 메시지</div>
@@ -718,16 +811,16 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
-<!-- 12 성과지표·부서별 과제 -->
-<section class="slide" id="s12"><div class="card wide">
- <div class="head"><div class="no">12</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>성과지표 점검과 부서별 과제</h2><div class="s">사업 종료 전 반드시 확보해야 할 성과</div></div>
+<!-- 11 성과지표·부서별 과제 -->
+<section class="slide" id="s11"><div class="card wide">
+ <div class="head"><div class="no">11</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>성과지표 점검과 부서별 과제</h2><div class="s">사업 종료 전 반드시 확보해야 할 성과</div></div>
  <div class="body">
   <div class="box">
    <div class="lbl">핵심지표</div>
    <div class="ktab">
     <div class="kh"><span>지표</span><span>목표</span><span>남은 확인 사항</span></div>
     <div><span>디지털 인프라 구축률</span><b>100%</b><span>LMS 고도화(학습분석시스템) <em>26년 12월</em> 구축 완료 · 점검 보고서 제출</span></div>
-    <div><span>교과목 개발률</span><b>100%</b><span>「스마트 공사감리 및 품질관리」 <em>겨울학기</em> 개설, 비교과 「부실 공사 피하는 법」 <em>26년 12월</em> 적용</span></div>
+    <div><span>교과목 개발률</span><b>100%</b><span>「스마트 공사감리 및 품질관리」 <em>겨울학기</em> 개설, 비교과 「안전한 우리 집, 어떻게 만들어질까?」 <em>26년 12월</em> 적용</span></div>
     <div><span>이수율</span><b>95.5%</b><span>2025-2 평균 94.4% 대비 1.1%p 향상 · 학습분석 기반 부진학생 관리</span></div>
     <div><span>만족도</span><b>88.28점</b><span>강의 종료 후 강의평가 실시 → 수업향상관리위원회 분석</span></div>
     <div><span>교육 확산</span><b>3건</b><span>안전 관련 기관 1건 · 학교 안전교육기관 1건 · 타 대학·기관 공동운영 수요 1건 이상</span></div>
@@ -944,12 +1037,61 @@ function loadSettings() {
 }
 loadSettings();
 
+/* ---- 발표자료 뷰어 ---- */
+(function () {
+  function car(root, onMove) {
+    var tr = root.querySelector('.vtrack'), n = tr.children.length, pv = root.querySelector('.vprev'), nx = root.querySelector('.vnext'), idx = 0;
+    function cur() { return Math.round(tr.scrollLeft / (tr.clientWidth || 1)); }
+    function upd() { idx = Math.max(0, Math.min(n - 1, cur())); pv.disabled = idx === 0; nx.disabled = idx === n - 1; onMove(idx); }
+    function go(i, inst) { i = Math.max(0, Math.min(n - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: inst ? 'instant' : 'smooth' }); }
+    pv.addEventListener('click', function (e) { e.stopPropagation(); go(idx - 1); });
+    nx.addEventListener('click', function (e) { e.stopPropagation(); go(idx + 1); });
+    var t; tr.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(upd, 60); }, { passive: true });
+    upd();
+    return { go: go, get i() { return idx; }, n: n };
+  }
+  var deck = document.getElementById('deck'), fsv = document.getElementById('fsv');
+  if (!deck || !fsv) return;
+  function mark(root, i, n) {
+    Array.prototype.forEach.call(root.querySelectorAll('.vcur'), function (b) { b.textContent = i + 1; });
+    var pg = root.querySelector('.vprog i'); if (pg) pg.style.width = ((i + 1) / n * 100) + '%';
+  }
+  var A = car(deck, function (i) { mark(deck, i, A ? A.n : 1); });
+  mark(deck, 0, A.n);
+  var B = car(fsv, function (i) { mark(fsv, i, B ? B.n : 1); });
+  function open() {
+    fsv.hidden = false;
+    var el = document.documentElement;
+    try { if (fsv.requestFullscreen) fsv.requestFullscreen().catch(function () {}); else if (fsv.webkitRequestFullscreen) fsv.webkitRequestFullscreen(); } catch (e) {}
+    requestAnimationFrame(function () { B.go(A.i, true); setTimeout(function () { B.go(A.i, true); }, 120); });
+  }
+  function close() {
+    var i = B.i; fsv.hidden = true;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    requestAnimationFrame(function () { A.go(i, true); });
+  }
+  deck.querySelector('.vfs').addEventListener('click', open);
+  Array.prototype.forEach.call(deck.querySelectorAll('.vs'), function (v) { v.addEventListener('dblclick', open); });
+  fsv.querySelector('.fsx').addEventListener('click', close);
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !fsv.hidden) close(); });
+  window.addEventListener('resize', function () { if (!fsv.hidden) B.go(B.i, true); else A.go(A.i, true); });
+  document.addEventListener('keydown', function (e) {
+    if (fsv.hidden) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { B.go(B.i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { B.go(B.i - 1); }
+    else if (e.key === 'Escape') { close(); }
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+})();
+
 /* ---- 스튜디오 투어 사진 ---- */
 var PHOTOS = [];
 function photoUrl(id, size) { return '/api/photo/' + id + '?s=' + size; }
 function renderGallery() {
   var g = document.getElementById('gallery');
-  document.getElementById('photoCount').textContent = PHOTOS.length ? '사진 ' + PHOTOS.length + '장' : '사진';
+  document.getElementById('photoCount').textContent = PHOTOS.length ? PHOTOS.length + '장' : '';
   if (!PHOTOS.length) { g.innerHTML = '<p class="empty">사진이 등록되면 이곳에 표시됩니다.</p>'; return; }
   g.innerHTML = '';
   PHOTOS.forEach(function (ph, i) {
