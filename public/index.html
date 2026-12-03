@@ -301,6 +301,51 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
 .ctab .kh { padding:4px 0 6px; border-bottom:2px solid var(--c); font-size:11.5px; }
 .ctab .kh span { color:var(--mute) !important; font-weight:700; }
 .ctab .kh span:last-child { display:none; }
+/* key tasks */
+.tasks-h { display:flex; align-items:baseline; gap:10px; margin-top:6px; padding:0 2px; }
+.tasks-h span { font-size:18px; font-weight:900; color:var(--ink); }
+.tasks-h small { font-size:12.5px; color:var(--mute); }
+.task { border-top:4px solid var(--c); }
+.task-h { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+.task-h i { font-style:normal; font-size:30px; font-weight:900; color:var(--c); line-height:1; }
+.task-h b { display:block; font-size:19px; font-weight:800; }
+.task-h span { display:block; font-size:13.5px; color:var(--sub); margin-top:2px; }
+.task-b.two { display:grid; gap:16px; }
+.pdca { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:16px 8px; position:relative; padding-top:8px; }
+.pdca li { position:relative; background:var(--bg); border-radius:10px; padding:12px 12px 12px; border-top:3px solid #d9c5c9; }
+.pdca em { font-style:normal; font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--mute); }
+.pdca b { display:block; font-size:14.5px; margin-top:2px; }
+.pdca .who { display:block; font-size:11.5px; font-weight:700; color:var(--c); margin-top:4px; line-height:1.4; }
+.pdca span { display:block; font-size:12.5px; line-height:1.5; color:var(--sub); margin-top:4px; }
+.pdca u { position:absolute; right:10px; top:-10px; text-decoration:none; font-size:11px; font-weight:800; border-radius:8px; padding:1px 8px; background:#eef0f3; color:#5b6470; }
+.pdca li.done { border-top-color:#138a3e; } .pdca li.done u { background:#e3f3e8; color:#138a3e; }
+.pdca li.now { border-top-color:var(--c); background:var(--c2); } .pdca li.now u { background:var(--c); color:#fff; }
+.pdca li.miss { border-top-color:#d11a2a; box-shadow:inset 0 0 0 2px #f3b8bd; } .pdca li.miss u { background:#d11a2a; color:#fff; }
+.pdca li.next u { background:#fff4d6; color:#7a5a00; }
+.todo { margin-top:12px; }
+.chk2 { list-style:none; display:grid; gap:2px; }
+.chk2 li { position:relative; padding:9px 0 9px 26px; border-bottom:1px solid #f0eaeb; }
+.chk2 li::before { content:""; position:absolute; left:2px; top:12px; width:14px; height:14px; border:2px solid var(--c); border-radius:4px; }
+.chk2 b { display:block; font-size:14.5px; }
+.chk2 span { display:block; font-size:13px; line-height:1.55; color:var(--sub); margin-top:2px; }
+.chk2 li.key { background:#fdf1f2; border-radius:10px; border-bottom:0; padding:11px 12px 11px 36px; margin-bottom:4px; }
+.chk2 li.key::before { left:12px; top:14px; background:#d11a2a; border-color:#d11a2a; }
+.chk2 li.key b { color:#b3141f; }
+.flow { display:grid; gap:8px; }
+.flow .src { background:var(--c); color:#fff; border-radius:10px; padding:12px 14px; }
+.flow .src b { display:block; font-size:15px; } .flow .src span { font-size:12.5px; opacity:.85; }
+.flow .arrow { height:14px; position:relative; }
+.flow .arrow::before { content:""; position:absolute; left:50%; top:0; margin-left:-9px; border:9px solid transparent; border-top:12px solid var(--c); border-bottom:0; }
+.flow .dst { display:grid; grid-template-columns:26px 1fr; column-gap:10px; align-items:center; background:var(--bg); border-radius:10px; padding:10px 12px; }
+.flow .dst i { grid-row:span 2; width:26px; height:26px; border-radius:13px; background:var(--c2); color:var(--c); font-style:normal; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.flow .dst b { font-size:14.5px; } .flow .dst span { font-size:12.5px; color:var(--sub); }
+.prog { display:grid; gap:8px; }
+.prog div { background:var(--bg); border-radius:10px; padding:12px 14px; border-left:4px solid var(--c); }
+.prog em { font-style:normal; display:inline-block; font-size:11.5px; font-weight:800; color:#fff; background:var(--c); border-radius:8px; padding:1px 8px; }
+.prog b { display:block; font-size:15.5px; margin-top:6px; }
+.prog span { display:block; font-size:13px; line-height:1.55; color:var(--sub); margin-top:4px; }
+.prep { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin-top:12px; }
+.prep span:not(.lbl) { font-size:12.5px; font-weight:700; background:#fff; border:1px solid #e3dadb; border-radius:14px; padding:3px 11px; color:var(--sub); }
 /* remaining-tasks slides */
 .kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .kpis div { background:#fff; border-radius:12px; padding:13px 14px; display:flex; gap:10px; align-items:center; }
@@ -386,8 +431,26 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
   .gantt { font-size:14.5px; }
   .gr { grid-template-columns:40% 1fr; min-height:34px; }
   .gm { font-size:13px; }
-  .phase { grid-template-columns:repeat(3, 1fr); gap:12px; }
-  .phase b { font-size:18px; }
+  .tasks-h span { font-size:22px; }
+  .task { padding:24px 28px; }
+  .task-h i { font-size:40px; }
+  .task-h b { font-size:23px; }
+  .task-h span { font-size:15px; }
+  .pdca { grid-template-columns:repeat(6, 1fr); gap:14px; padding-top:26px; }
+  .pdca li { padding:12px 12px 14px; }
+  .pdca li em { position:absolute; top:-26px; left:0; font-size:12px; color:var(--c); }
+  .pdca li:nth-child(2) em, .pdca li:nth-child(5) em { visibility:hidden; }
+  .pdca li:not(:last-child)::after { content:"›"; position:absolute; right:-7px; top:50%; transform:translate(50%, -50%); color:#c9a9ae; font-size:22px; font-weight:900; }
+  .pdca b { font-size:15.5px; }
+  .pdca .who { font-size:12px; }
+  .pdca span { font-size:13px; }
+  .task-b.two { grid-template-columns:1.25fr 1fr; gap:28px; }
+  .chk2 { grid-template-columns:1fr 1fr; column-gap:24px; }
+  .chk2 li.key { grid-column:1 / -1; }
+  .chk2 b { font-size:15.5px; } .chk2 span { font-size:14px; }
+  .prog { grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .prog b { font-size:17px; } .prog span { font-size:14px; }
+  .task .ctab > div { grid-template-columns:24% 1fr 18%; }
   .ktab > div { grid-template-columns:22% 14% 1fr; font-size:15px; padding:12px 0; }
   .ktab > div > b { font-size:22px; }
   .auto3 { grid-template-columns:repeat(3, 1fr); gap:12px; }
@@ -782,29 +845,62 @@ details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:
   <div class="kpis">
    <div><b>3</b><span>개월 남은 기간<br><small>12월 · 1월 · 2월</small></span></div>
    <div><b>19</b><span>진행·예정 세부 업무<br><small>실행계획서 기준</small></span></div>
-   <div><b>6</b><span>운영 교육과정<br><small>정규 3 · 비교과 3</small></span></div>
+   <div><b>3</b><span>남은 핵심 과제<br><small>품질관리 · 확산 · 성과공유</small></span></div>
    <div><b>2월</b><span>사업 종료<br><small>환류·결과보고</small></span></div>
   </div>
-  <div class="box">
-   <div class="lbl">세부 업무별 일정 <small class="lg"><span class="sw"></span>추진 기간 <span class="sw now"></span>현재(12월)</small></div>
-   <div class="gantt"><div class="gr gh"><div class="gt">세부 업무</div><div class="gc"><span class="gm">9월</span><span class="gm">10월</span><span class="gm">11월</span><span class="gm now">12월</span><span class="gm">1월</span><span class="gm">2월</span></div></div><div class="gg"><b>A</b>XR·AI 인프라</div><div class="gr"><div class="gt"><i>A3</i>생성형 AI 솔루션 구독·활용<em>8월부터</em></div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gg"><b>B</b>LMS 고도화</div><div class="gr"><div class="gt"><i>B1</i>신규 LMS(Moodle 5.1) 운영 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B2</i>학습분석 시스템 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>다국어 자동 더빙 기능 고도화</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>콘텐츠 요약 서비스 개발</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>2027학년도 1학기 콘텐츠 제작에 활용</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>C</b>XR 콘텐츠 개발·품질</div><div class="gr"><div class="gt"><i>C2</i>교과목 운영</div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C2</i>환류 및 결과보고</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C3</i>학생 대상 강의평가</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>개발자 대상 콘텐츠 모니터링</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>만족도 조사</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>수업향상관리위원회 환류</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>D</b>콘텐츠 운영·확산</div><div class="gr"><div class="gt"><i>D1</i>「냉동 및 공기조화」·「소방설비의 이해」 운영<em>2학기</em></div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D1</i>「스마트 공사감리 및 품질관리」 운영<em>겨울학기</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「화재 예방 및 대응 방법」<em>김백중 교수</em></div><div class="gc"><span class="gb" style="--s:1;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「에어컨 왜 안 시원할까?」<em>백창현 교수</em></div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「안전한 우리 집, 어떻게 만들어질까?」<em>차민수 교수</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D3</i>지·산·학·관 콘텐츠 수요 확인</div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D3</i>교육 서비스 및 콘텐츠 제공</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div></div>
+  <div class="tasks-h"><span>남은 핵심 과제</span><small>콘텐츠 제작 이후 사업 종료까지</small></div>
+  <div class="box task">
+   <div class="task-h"><i>01</i><div><b>품질관리 및 환류</b><span>성과관리 PDCA 절차의 Check·Action 단계 완수</span></div></div>
+   <ol class="pdca"><li class="done"><em>Plan</em><b>세부 추진계획 수립</b><span class="who">운영위원회</span><span>사업 추진 방향·전략, 과제별 추진계획, 성과지표 목표 수립</span><u>완료</u></li><li class="miss"><em>Plan</em><b>성과관리 계획 수립</b><span class="who">자체평가위원회</span><span>세부과제별 평가 기준, 성과지표 측정방법·목표 확정</span><u>미개최</u></li><li class="done"><em>Do</em><b>사업 실행</b><span class="who">사업운영팀 · 교수학습혁신센터 · 교육개발혁신센터</span><span>세부 추진과제별 계획 실행</span><u>진행</u></li><li class="now"><em>Check</em><b>추진과제 점검</b><span class="who">사업운영팀 · 교수학습혁신센터 · 교육개발혁신센터</span><span>관리자 모니터링, 학생 모니터링단, 성과지표 중간 평가, 이행사항 점검</span><u>12월</u></li><li class="now"><em>Check</em><b>만족도 조사</b><span class="who">사업운영팀 · 교수학습혁신센터</span><span>학습자 만족도 조사, 강의평가</span><u>12월</u></li><li class="next"><em>Action</em><b>성과평가 및 환류</b><span class="who">자체평가위원회</span><span>과제별 실행 결과 평가, 실적 분석·개선방안 도출</span><u>1월</u></li></ol>
+   <p class="cap">성과관리 PDCA 절차(출처: 실행계획서 2026. 5. 4.1 성과관리 체계) · 환류 결과는 다음 추진계획 수립으로 다시 연결됩니다.</p>
+   <div class="todo">
+    <div class="lbl">해야 할 일</div>
+    <ul class="chk2">
+     <li class="key"><b>자체평가위원회 구성 및 개최</b><span>내·외부 전문가로 위원회를 구성해 평가 기준·측정방법을 확정하고, 지표별 달성률 평가와 개선 권고까지 진행</span></li>
+     <li><b>강의평가 · 학습자 만족도 조사</b><span>강의 종료 시 수업 내용·상호작용·평가·콘텐츠·만족도 항목 조사</span></li>
+     <li><b>콘텐츠 모니터링 · 과목별 CQI</b><span>개발 담당자 모니터링(내용·구성·전달 방식·화면·저작권), 3개 과목 담당 교수 CQI</span></li>
+     <li><b>학생 모니터링 심층 인터뷰</b><span>과목별 10명, 수강 중·후 인터뷰로 실제 학습 효과 확인</span></li>
+     <li><b>수업향상관리위원회 환류</b><span>우수 강의 선정, 강의환류분석 보고서, 차기 콘텐츠 개발·유지보수 반영</span></li>
+    </ul>
+   </div>
   </div>
-  <div class="box">
-   <div class="lbl">비교과 운영 과목</div>
-   <div class="ctab">
+  <div class="box task">
+   <div class="task-h"><i>02</i><div><b>콘텐츠 운영 및 확산</b><span>비교과 안전교육 콘텐츠를 중·고등학생에게 확산</span></div></div>
+   <div class="task-b two">
+    <div>
+     <div class="lbl">확산 대상 · 비교과 안전교육 콘텐츠</div>
+     <div class="ctab">
     <div class="kh"><span>개발 학부</span><span>과목명</span><span>담당 교수</span></div>
     <div><span>소방안전학부</span><b>우리가 꼭 알아야 하는 &lt;화재 예방 및 대응 방법&gt;</b><span>김백중 교수</span></div>
     <div><span>기계제어공학부</span><b>&lt;에어컨 왜 안 시원할까?&gt; 원리부터 고장 진단까지</b><span>백창현 교수</span></div>
     <div><span>건축공학부</span><b>&lt;안전한 우리 집, 어떻게 만들어질까?&gt; 건축 현장 탐험</b><span>차민수 교수</span></div>
    </div>
+    </div>
+    <div>
+     <div class="lbl">확산 경로</div>
+     <div class="flow">
+      <div class="src"><b>비교과 안전교육 콘텐츠 3종</b><span>중·고등학생 대상</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="dst"><i>1</i><b>학교안전공제중앙회</b><span>학교안전지원시스템에 콘텐츠 탑재</span></div>
+      <div class="dst"><i>2</i><b>중앙중·고등학교</b><span>콘텐츠 제공 및 수업 활용</span></div>
+      <div class="dst"><i>3</i><b>지역 중·고등학교</b><span>협약 체결로 안전교육 연계</span></div>
+     </div>
+     <p class="cap">성과지표 ‘사업 추진을 통한 교육 확산(3건)’ 실적으로 관리</p>
+    </div>
+   </div>
+  </div>
+  <div class="box task">
+   <div class="task-h"><i>03</i><div><b>성과공유회</b><span>2027년 1월 중 개최</span></div></div>
+   <div class="prog">
+    <div><em>발표</em><b>개발 콘텐츠 킬러포인트</b><span>정규 3과목·비교과 3과정의 핵심 장면과 학습공간·체험·상호작용 확장형 적용 사례</span></div>
+    <div><em>설명</em><b>교수설계모형 연계 개발 과정</b><span>XR 기반 사이버대학 공학교육 교수설계모형(설계원리 11, ADDIE 절차)이 콘텐츠 개발에 반영된 과정</span></div>
+    <div><em>시연</em><b>XR 스튜디오</b><span>LED Wall 기반 XR 스튜디오에서 실감형 콘텐츠 촬영·합성 과정 시연</span></div>
+   </div>
+   <div class="prep"><span class="lbl" style="margin:0">준비 사항</span><span>일정·장소 확정</span><span>참석 대상 안내</span><span>발표자료·시연 리허설</span><span>결과 정리 후 결과보고 반영</span></div>
   </div>
   <div class="box">
-   <div class="lbl">단계별 핵심 메시지</div>
-   <div class="phase">
-    <div><em>12월</em><b>운영 전환과 1차 점검</b><span>겨울계절학기 신규 LMS·학습분석 적용, 「스마트 공사감리」 개설, 2학기 과목 강의평가·콘텐츠 모니터링·만족도 조사</span></div>
-    <div><em>1월</em><b>분석과 환류</b><span>수업향상관리위원회 환류, 교과목 CQI, 콘텐츠 요약 서비스 개발, 2027-1학기 제작 반영</span></div>
-    <div><em>2월</em><b>성과 정리와 확산</b><span>겨울학기·비교과 운영 마무리, 환류 및 결과보고, 지·산·학·관 교육 서비스 제공</span></div>
-   </div>
+   <div class="lbl">세부 업무별 일정 <small class="lg"><span class="sw"></span>추진 기간 <span class="sw now"></span>현재(12월)</small></div>
+   <div class="gantt"><div class="gr gh"><div class="gt">세부 업무</div><div class="gc"><span class="gm">9월</span><span class="gm">10월</span><span class="gm">11월</span><span class="gm now">12월</span><span class="gm">1월</span><span class="gm">2월</span></div></div><div class="gg"><b>A</b>XR·AI 인프라</div><div class="gr"><div class="gt"><i>A3</i>생성형 AI 솔루션 구독·활용<em>8월부터</em></div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gg"><b>B</b>LMS 고도화</div><div class="gr"><div class="gt"><i>B1</i>신규 LMS(Moodle 5.1) 운영 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B2</i>학습분석 시스템 적용 · 겨울계절학기</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>다국어 자동 더빙 기능 고도화</div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>콘텐츠 요약 서비스 개발</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>B3</i>2027학년도 1학기 콘텐츠 제작에 활용</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>C</b>XR 콘텐츠 개발·품질</div><div class="gr"><div class="gt"><i>C2</i>교과목 운영</div><div class="gc"><span class="gb" style="--s:0;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C2</i>환류 및 결과보고</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gr"><div class="gt"><i>C3</i>학생 대상 강의평가</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>개발자 대상 콘텐츠 모니터링</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>만족도 조사</div><div class="gc"><span class="gb" style="--s:3;--e:5"></span></div></div><div class="gr"><div class="gt"><i>C3</i>수업향상관리위원회 환류</div><div class="gc"><span class="gb" style="--s:4;--e:6"></span></div></div><div class="gg"><b>D</b>콘텐츠 운영·확산</div><div class="gr"><div class="gt"><i>D1</i>「냉동 및 공기조화」·「소방설비의 이해」 운영<em>2학기</em></div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D1</i>「스마트 공사감리 및 품질관리」 운영<em>겨울학기</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「화재 예방 및 대응 방법」<em>김백중 교수</em></div><div class="gc"><span class="gb" style="--s:1;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「에어컨 왜 안 시원할까?」<em>백창현 교수</em></div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D2</i>비교과 「안전한 우리 집, 어떻게 만들어질까?」<em>차민수 교수</em></div><div class="gc"><span class="gb" style="--s:3;--e:6"></span></div></div><div class="gr"><div class="gt"><i>D3</i>지·산·학·관 콘텐츠 수요 확인</div><div class="gc"><span class="gb" style="--s:0;--e:4"></span></div></div><div class="gr"><div class="gt"><i>D3</i>교육 서비스 및 콘텐츠 제공</div><div class="gc"><span class="gb" style="--s:2;--e:6"></span></div></div></div>
   </div>
   <p class="cap">출처: 사이버대학 디지털 교육환경 고도화 지원 실행계획서(2026. 5.) 2.4 세부 사업 추진 계획</p>
  </div>
