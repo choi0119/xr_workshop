@@ -137,6 +137,95 @@ a { color:inherit; }
 .af { display:flex; flex-direction:column; gap:4px; margin-top:8px; font-size:13px; color:var(--sub); }
 .af input, .af textarea { border:1px solid #d9cfd0; border-radius:8px; padding:9px 10px; font:inherit; font-size:16px; color:var(--ink); }
 .admsave { margin-top:18px; width:100%; height:48px; border:0; border-radius:10px; background:var(--c); color:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; }
+.tochead { margin:8px 2px 0; font-size:13px; font-weight:800; color:var(--c); letter-spacing:.02em; }
+.empty { color:var(--mute); font-size:14.5px; text-align:center; padding:24px 0; }
+ul.bul { margin:10px 0 0 18px; font-size:14.5px; line-height:1.6; color:var(--sub); }
+.bg3 { display:grid; gap:8px; }
+.bg3 div { background:var(--bg); border-radius:10px; padding:11px 14px; }
+.bg3 div.em { background:var(--c2); }
+.bg3 b { display:block; font-size:12.5px; color:var(--c); }
+.bg3 span { display:block; font-size:15px; font-weight:700; margin-top:2px; line-height:1.45; }
+ol.steps2 { list-style:none; position:relative; margin-top:6px; }
+ol.steps2::before { content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:#eadfe1; }
+ol.steps2 li { position:relative; padding:0 0 12px 26px; }
+ol.steps2 li::before { content:""; position:absolute; left:1px; top:5px; width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid #d9c5c9; box-sizing:border-box; }
+ol.steps2 li.now::before { border-color:var(--c); background:var(--c); }
+ol.steps2 em { font-style:normal; font-size:12px; color:var(--mute); }
+ol.steps2 b { display:block; font-size:15px; }
+ol.steps2 span { display:block; font-size:13.5px; color:var(--sub); }
+ol.steps2 u { text-decoration:none; display:inline-block; margin-top:4px; background:var(--c); color:#fff; font-size:11.5px; font-weight:800; border-radius:8px; padding:1px 8px; }
+.prs { display:grid; gap:6px; }
+details.pr { background:var(--bg); border-radius:10px; }
+details.pr summary { list-style:none; display:flex; gap:10px; align-items:center; padding:11px 14px; cursor:pointer; font-size:14.5px; font-weight:700; }
+details.pr summary::-webkit-details-marker { display:none; }
+details.pr summary i { font-style:normal; font-weight:900; color:var(--c); min-width:22px; }
+details.pr[open] summary { color:var(--c); }
+details.pr p { padding:0 14px 12px 46px; font-size:14px; line-height:1.6; color:var(--sub); }
+.deck { display:grid; gap:8px; }
+.deck img { display:block; width:100%; border-radius:8px; border:1px solid #eee; }
+.md { font-size:15px; line-height:1.7; color:var(--ink); }
+.md h2 { font-size:21px; font-weight:800; color:var(--c); margin:18px 0 8px; }
+.md h3 { font-size:17.5px; font-weight:800; margin:18px 0 6px; padding-left:10px; border-left:4px solid var(--c); }
+.md h4 { font-size:15.5px; font-weight:800; margin:14px 0 4px; }
+.md > :first-child { margin-top:0; }
+.md p { margin:8px 0; color:var(--sub); }
+.md ul, .md ol { margin:6px 0 8px 20px; color:var(--sub); }
+.md li { margin:3px 0; }
+.md strong { color:var(--ink); }
+.md hr { border:0; border-top:1px solid #eee; margin:16px 0; }
+.md blockquote { margin:10px 0; padding:8px 14px; border-left:3px solid #d9c5c9; background:var(--bg); border-radius:0 8px 8px 0; }
+.md .callout { margin:10px 0; padding:12px 14px; background:var(--c2); border-radius:10px; }
+.md .tbl { overflow-x:auto; margin:10px 0; }
+.md table { border-collapse:collapse; width:100%; font-size:13.5px; }
+.md th, .md td { border-bottom:1px solid #eee; padding:7px 8px; text-align:left; vertical-align:top; }
+.md th { background:var(--bg); font-weight:800; white-space:nowrap; }
+.md code { background:var(--bg); border-radius:4px; padding:1px 5px; font-size:.92em; }
+.md pre { background:var(--bg); border-radius:8px; padding:10px; overflow-x:auto; }
+.gallery { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.gallery .empty { grid-column:1 / -1; }
+.gallery figure { margin:0; }
+.gallery button { display:block; width:100%; padding:0; border:0; border-radius:12px; overflow:hidden; background:#e9e3e4; aspect-ratio:4 / 3; cursor:pointer; }
+.gallery img { display:block; width:100%; height:100%; object-fit:cover; }
+.gallery figcaption { font-size:13px; line-height:1.45; color:var(--sub); margin-top:5px; }
+.lb { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; }
+.lb[hidden] { display:none; }
+.lb figure { margin:0; max-width:96vw; text-align:center; }
+.lb img { max-width:96vw; max-height:78vh; border-radius:6px; }
+.lb figcaption { color:#eee; font-size:14.5px; line-height:1.5; margin-top:10px; padding:0 12px; }
+.lbx { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; width:40px; height:40px; border:0; border-radius:20px; background:rgba(255,255,255,.15); color:#fff; font-size:18px; cursor:pointer; }
+.lbn { position:absolute; top:50%; margin-top:-24px; width:44px; height:48px; border:0; border-radius:10px; background:rgba(255,255,255,.15); color:#fff; font-size:26px; cursor:pointer; }
+.lbp { left:8px; } .lbq { right:8px; }
+.tl { list-style:none; position:relative; }
+.tl::before { content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--c), #e6d6d9); }
+.tl li { position:relative; padding:0 0 14px 30px; }
+.tl li::before { content:""; position:absolute; left:2px; top:4px; width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid var(--c); box-sizing:border-box; }
+.tl li.done::before { background:var(--c); }
+.tl li.doing::before { background:#fff; box-shadow:0 0 0 4px rgba(134,38,51,.18); }
+.tl-when { font-size:13px; font-weight:800; color:var(--c); margin-bottom:5px; }
+.tl-card { background:#fff; border-radius:14px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.tl-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.tl-top b { font-size:16px; line-height:1.4; }
+.tl-st { flex:none; font-size:11.5px; font-weight:800; border-radius:10px; padding:2px 9px; background:#eef0f3; color:#5b6470; }
+.done .tl-st { background:#e3f3e8; color:#138a3e; }
+.doing .tl-st { background:var(--c2); color:var(--c); }
+.tl-card p { font-size:14px; line-height:1.6; color:var(--sub); margin-top:6px; }
+.tl-owner { font-size:12.5px; color:var(--mute); margin-top:6px; }
+.atabs { display:flex; gap:4px; margin-top:14px; overflow-x:auto; }
+.atabs button { flex:1; white-space:nowrap; height:36px; padding:0 10px; border:1px solid #e3dadb; border-radius:9px; background:#fff; font:inherit; font-size:13px; font-weight:700; color:var(--sub); cursor:pointer; }
+.atabs button.on { background:var(--c); border-color:var(--c); color:#fff; }
+.apane[hidden] { display:none; }
+.prow { position:relative; display:grid; grid-template-columns:84px 1fr; gap:10px; align-items:start; margin-top:10px; padding-bottom:10px; border-bottom:1px solid #f0eaeb; }
+.prow img { width:84px; height:63px; object-fit:cover; border-radius:8px; background:#eee; }
+.prow textarea { border:1px solid #d9cfd0; border-radius:8px; padding:7px 9px; font:inherit; font-size:15px; width:100%; }
+.prow .pdel { position:absolute; left:-6px; top:-6px; width:24px; height:24px; border:0; border-radius:12px; background:#333; color:#fff; font-size:12px; cursor:pointer; }
+.prow .pbtn { grid-column:2; display:flex; gap:6px; }
+.prow .pbtn button, .rbtn button, .addrow { height:32px; padding:0 12px; border:1px solid #d9cfd0; border-radius:8px; background:#fff; font:inherit; font-size:13px; cursor:pointer; }
+.prow .pst { grid-column:2; font-size:12.5px; color:var(--mute); }
+.rrow { display:grid; gap:6px; padding:12px; margin-top:10px; background:var(--bg); border-radius:10px; }
+.rrow input, .rrow select, .rrow textarea { border:1px solid #d9cfd0; border-radius:8px; padding:8px 10px; font:inherit; font-size:15px; background:#fff; width:100%; }
+.rr2 { display:grid; grid-template-columns:1fr 110px; gap:6px; }
+.rbtn { display:flex; gap:6px; justify-content:flex-end; }
+.addrow { margin-top:10px; width:100%; height:40px; color:var(--c); font-weight:800; }
 .cap { font-size:12.5px; color:var(--mute); margin-top:6px; }
 .time { display:inline-block; background:var(--c); color:#fff; font-weight:700; font-size:14px; border-radius:6px; padding:2px 9px; margin-right:8px; }
 .stitle { font-size:18px; font-weight:800; }
@@ -200,6 +289,11 @@ a { color:inherit; }
    <a href="#s5"><span>05</span>숙소 안내<i>›</i></a>
    <a href="#s6"><span>06</span>12. 3.(목) 석식 안내<i>›</i></a>
    <a href="#s7"><span>07</span>12. 4.(금) 중식 안내<i>›</i></a>
+   <div class="tochead">12. 4.(금) 전체 합동 워크숍</div>
+   <a href="#s8"><span>08</span>발표 1 · XR 공학교육 교수설계모형<i>›</i></a>
+   <a href="#s9"><span>09</span>발표 2 · 부산디지털대학교 방문 결과<i>›</i></a>
+   <a href="#s10"><span>10</span>스튜디오 투어 사진<i>›</i></a>
+   <a href="#s11"><span>11</span>향후 사업일정<i>›</i></a>
   </nav>
   <div class="admbtn-wrap"><button type="button" id="admOpen" class="admbtn" aria-label="관리자 설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="swipe">좌우로 넘기거나 목차를 눌러 확인하시기 바랍니다.</div>
@@ -432,18 +526,124 @@ a { color:inherit; }
  <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
 </div></section>
 
+<!-- 08 합동 워크숍 · 발표 1 -->
+<section class="slide" id="s8"><div class="card">
+ <div class="head"><div class="no">08</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 1</div><h2>XR 기반 사이버대학<br>공학교육 교수설계모형 개발</h2><div class="s">교수학습혁신센터 이은택</div></div>
+ <div class="body">
+  <div class="box">
+   <div class="lbl">오늘 검토해 주실 관점</div>
+   <p class="txt">절차적 모형(ADDIE 5단계 × 세부 4단계)의 단계별 주요 활동·주체·산출물을 중심으로 아래 사항을 검토합니다.</p>
+   <ul class="bul">
+    <li>세부 단계 구성의 타당성과 적용 어려움</li>
+    <li>세부 단계별 주요 활동 내용과 주체, 단계별 산출물</li>
+    <li>단계 명칭과 단계 간 관계의 이해 용이성</li>
+    <li>PC·모바일 환경과 기관의 인력·기술·예산 여건에서의 구현·운영 가능성</li>
+   </ul>
+  </div>
+  <div class="box">
+   <div class="lbl">연구 배경과 목적</div>
+   <div class="bg3">
+    <div><b>배경 1</b><span>실제 수행 경험이 필요한 공학교육, 부족한 실습 기회</span></div>
+    <div><b>배경 2</b><span>XR의 보완 가능성과 체계적 교수설계의 필요</span></div>
+    <div class="em"><b>목적</b><span>ADDIE 기반 XR 공학교육 교수설계모형 개발</span></div>
+   </div>
+   <p class="cap">연구 범위: 개인 PC·모바일로 원격 참여하는 화면 기반 XR(HMD 제외)</p>
+  </div>
+  <div class="box">
+   <div class="lbl">연구 절차</div>
+   <ol class="steps2"><li class=""><em>9–10월</em><b>문헌분석</b><span>설계원리·지침, ADDIE 절차 구성</span></li><li class=""><em>10월 1주</em><b>FGI(실무진 회의)</b><span>원리·지침의 현장 적합도 검토</span></li><li class=""><em>10월 2주</em><b>내부 교직원 검토 1차</b><span>타당도·중요도·실행 가능성 검토</span></li><li class=""><em>10월 3–4주</em><b>1차 델파이</b><span>원리·지침 타당성, 수정 의견 수렴</span></li><li class=""><em>11월 1주</em><b>FGI(실무진 회의)</b><span>1차 결과 공유, 수정 방향 논의</span></li><li class=""><em>11월 2–3주</em><b>2차 델파이</b><span>원리·지침 재검토, 모형 타당성</span></li><li class="now"><em>12월 1주</em><b>내부 교직원 검토 2차</b><span>절차적 모형 정성 검토</span><u>오늘</u></li><li class=""><em>12월 2–3주</em><b>3차 델파이</b><span>최종 원리·지침과 모형 검토</span></li><li class=""><em>1월 · 2월</em><b>연구 결과 종합 발표</b><span>최종 보고서 작성, 연구 공유</span></li></ol>
+  </div>
+  <div class="box">
+   <div class="lbl">XR 기반 공학교육 설계원리 11</div>
+   <div class="prs"><details class="pr"><summary><i>01</i><span>교육적 필요성의 원리</span></summary><p>XR은 학습목표·과제 특성, 실제 실습의 제약, 원격 학습 여건, 대체 매체의 효과와 비용을 검토해 필요성과 적용 가능성이 확인될 때 선택합니다.</p></details><details class="pr"><summary><i>02</i><span>학습목표–활동–평가의 일관성 원리</span></summary><p>학습목표별 수행과 평가기준을 명확히 하고 이에 맞는 XR 활동·과제를 설계해, 원격 환경에서도 목표 달성의 증거를 확인합니다.</p></details><details class="pr"><summary><i>03</i><span>실제적 현장성의 원리</span></summary><p>공학 현장의 문제, 작업·안전 절차, 판단 지점과 물리적 반응을 교육적으로 재구성하고 전문가 검토로 정확성을 확보합니다.</p></details><details class="pr"><summary><i>04</i><span>학습목표에 따른 XR 특성 활용의 원리</span></summary><p>실재감·공간성·행위주도성·체화 등 XR 특성을 목표에 맞게 선택해 이해·탐색·판단·조작을 촉진합니다.</p></details><details class="pr"><summary><i>05</i><span>실제 수행에 대응하는 연습과 전이의 원리</span></summary><p>목표 직무의 선택·조작·판단을 반복 연습하고, 가상 수행과 실제 작업의 차이를 이해해 실제 수행으로 전이합니다.</p></details><details class="pr"><summary><i>06</i><span>단계적 지원과 성찰의 원리</span></summary><p>사전 준비–안내된 연습–독립 수행–사후 성찰을 잇고, 수준에 따라 지원을 조절하며 원격에서도 피드백을 받게 합니다.</p></details><details class="pr"><summary><i>07</i><span>수행과정 기반 피드백과 평가의 원리</span></summary><p>선택·조작·판단·오류를 수행과정에서 평가하고 재수행 기회를 주며, 시스템과 교수자·튜터의 역할을 나눕니다.</p></details><details class="pr"><summary><i>08</i><span>보편적 접근성과 동등한 학습 기회의 원리</span></summary><p>기기·네트워크, 디지털 역량, 신체적 특성과 관계없이 참여·평가받도록 접근 가능한 환경과 대체 활동을 제공합니다.</p></details><details class="pr"><summary><i>09</i><span>인지부하 관리와 신체적 안전의 원리</span></summary><p>XR 조작에 따른 불필요한 인지부하를 줄이고 사이버멀미·피로·신체적 위험을 예방·관리합니다.</p></details><details class="pr"><summary><i>10</i><span>교수자·교수설계자·기술 전문가 협업과 수정 가능성의 원리</span></summary><p>역할을 분담해 설계·검증에 협력하고, 콘텐츠를 수정·운영할 수 있는 지원체계를 마련합니다.</p></details><details class="pr"><summary><i>11</i><span>지속가능한 운영과 데이터 환류의 원리</span></summary><p>운영기간 전체의 비용·인력·기술지원·데이터 관리를 고려하고, 학습성과와 이용 경험으로 콘텐츠와 수업을 개선합니다.</p></details></div>
+  </div>
+  <div class="box">
+   <div class="lbl">발표자료</div>
+   <div class="deck"><a href="img/talk1/p-01.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-01.jpg" alt="발표자료 1쪽" loading="lazy"></a><a href="img/talk1/p-02.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-02.jpg" alt="발표자료 2쪽" loading="lazy"></a><a href="img/talk1/p-03.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-03.jpg" alt="발표자료 3쪽" loading="lazy"></a><a href="img/talk1/p-04.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-04.jpg" alt="발표자료 4쪽" loading="lazy"></a><a href="img/talk1/p-05.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-05.jpg" alt="발표자료 5쪽" loading="lazy"></a><a href="img/talk1/p-06.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-06.jpg" alt="발표자료 6쪽" loading="lazy"></a><a href="img/talk1/p-07.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-07.jpg" alt="발표자료 7쪽" loading="lazy"></a><a href="img/talk1/p-08.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-08.jpg" alt="발표자료 8쪽" loading="lazy"></a><a href="img/talk1/p-09.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-09.jpg" alt="발표자료 9쪽" loading="lazy"></a><a href="img/talk1/p-10.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-10.jpg" alt="발표자료 10쪽" loading="lazy"></a><a href="img/talk1/p-11.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-11.jpg" alt="발표자료 11쪽" loading="lazy"></a><a href="img/talk1/p-12.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-12.jpg" alt="발표자료 12쪽" loading="lazy"></a><a href="img/talk1/p-13.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-13.jpg" alt="발표자료 13쪽" loading="lazy"></a><a href="img/talk1/p-14.jpg" target="_blank" rel="noopener"><img src="img/talk1/p-14.jpg" alt="발표자료 14쪽" loading="lazy"></a></div>
+   <div class="btns"><a class="btn p" href="files/XR_공학교육_교수설계모형_이은택.pdf" target="_blank" rel="noopener">PDF 원본 보기</a></div>
+  </div>
+ </div>
+ <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
+</div></section>
+
+<!-- 09 발표 2 · 방문 결과보고 -->
+<section class="slide" id="s9"><div class="card">
+ <div class="head"><div class="no">09</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>부산디지털대학교<br>방문 결과보고</h2><div class="s">사업운영팀</div></div>
+ <div class="body">
+  <div class="box md" id="reportMd"><p class="empty">워크숍 당일 게시될 예정입니다.</p></div>
+ </div>
+ <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
+</div></section>
+
+<!-- 10 스튜디오 투어 -->
+<section class="slide" id="s10"><div class="card">
+ <div class="head"><div class="no">10</div><div class="k">12. 3.(목) 부산디지털대학교</div><h2>스튜디오 투어</h2><div class="s" id="photoCount">사진</div></div>
+ <div class="body">
+  <div class="gallery" id="gallery"><p class="empty">사진이 등록되면 이곳에 표시됩니다.</p></div>
+ </div>
+ <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
+</div></section>
+
+<!-- 11 향후 사업일정 -->
+<section class="slide" id="s11"><div class="card">
+ <div class="head"><div class="no">11</div><div class="k">12. 4.(금) 전체 합동 워크숍 · 발표 2</div><h2>향후 사업일정</h2><div class="s">2026년 사이버대학 디지털 교육환경 고도화 지원사업</div></div>
+ <div class="body">
+  <div class="roadmap" id="roadmap"><p class="empty">워크숍 당일 게시될 예정입니다.</p></div>
+ </div>
+ <div class="foot"><span>사업 성과 점검 및 공유 워크숍</span><b>고려사이버대학교</b></div>
+</div></section>
+
+</div>
+
+<div class="lb" id="lb" hidden>
+ <button type="button" class="lbx" id="lbClose" aria-label="닫기">✕</button>
+ <button type="button" class="lbn lbp" id="lbPrev" aria-label="이전 사진">‹</button>
+ <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+ <button type="button" class="lbn lbq" id="lbNext" aria-label="다음 사진">›</button>
 </div>
 
 <div class="adm" id="adm" hidden>
  <div class="adm-in" role="dialog" aria-modal="true" aria-labelledby="admTitle">
   <div class="adm-head"><h2 id="admTitle">관리자 설정</h2><button type="button" id="admClose" aria-label="닫기">✕</button></div>
   <label class="af">관리자 PIN<input type="password" id="admPin" inputmode="numeric" autocomplete="off"></label>
-  <div class="asec">표지 공지 <small>비워 두면 표시하지 않음</small></div>
-  <label class="af"><textarea id="admNotice" rows="2" maxlength="120" placeholder="예) 아르떼뮤지엄 관람 후 탑승 시각이 17:30으로 변경되었습니다."></textarea></label>
-  <div class="asec">입실 비밀번호</div>
-  <label class="af">모임공간 틈만나면<input type="text" id="admTeum" inputmode="numeric" autocomplete="off" placeholder="비워 두면 ‘추후 안내’"></label>
-  <div class="asec">일정 변경 <small>비워 두면 기본값으로 되돌림</small></div>
-  <div id="admSched"></div>
+  <div class="atabs" role="tablist">
+   <button type="button" data-tab="basic" class="on">기본 설정</button>
+   <button type="button" data-tab="report">방문 결과보고</button>
+   <button type="button" data-tab="photos">스튜디오 사진</button>
+   <button type="button" data-tab="roadmap">향후 일정</button>
+  </div>
+
+  <div class="apane" data-pane="basic">
+   <div class="asec">표지 공지 <small>비워 두면 표시하지 않음</small></div>
+   <label class="af"><textarea id="admNotice" rows="2" maxlength="120" placeholder="예) 아르떼뮤지엄 관람 후 탑승 시각이 17:30으로 변경되었습니다."></textarea></label>
+   <div class="asec">입실 비밀번호</div>
+   <label class="af">모임공간 틈만나면<input type="text" id="admTeum" inputmode="numeric" autocomplete="off" placeholder="비워 두면 ‘추후 안내’"></label>
+   <div class="asec">일정 변경 <small>비워 두면 기본값으로 되돌림</small></div>
+   <div id="admSched"></div>
+  </div>
+
+  <div class="apane" data-pane="report" hidden>
+   <div class="asec">방문 결과보고 <small>노션에서 내보낸 MD 파일</small></div>
+   <label class="af">MD 파일 불러오기<input type="file" id="admMdFile" accept=".md,.markdown,.txt,text/markdown,text/plain"></label>
+   <label class="af">내용 (불러온 뒤 직접 고칠 수 있음)<textarea id="admReport" rows="14" placeholder="# 제목&#10;## 소제목&#10;- 항목"></textarea></label>
+   <p class="hint">제목(#), 목록(-), 표(|), 굵게(**), 인용(>), 구분선(---)을 지원합니다. 노션 이미지는 표시되지 않으니 사진은 ‘스튜디오 사진’에 올려 주세요.</p>
+  </div>
+
+  <div class="apane" data-pane="photos" hidden>
+   <div class="asec">사진 올리기 <small>여러 장 선택 가능</small></div>
+   <label class="af"><input type="file" id="admPhotoFiles" accept="image/*" multiple></label>
+   <div id="admPending"></div>
+   <button type="button" id="admUpload" class="admsave" hidden>선택한 사진 올리기</button>
+   <div class="asec">올린 사진 <small>설명을 고친 뒤 ‘설명 저장’</small></div>
+   <div id="admPhotos"><p class="hint">불러오는 중…</p></div>
+  </div>
+
+  <div class="apane" data-pane="roadmap" hidden>
+   <div class="asec">향후 사업일정 <small>위에서부터 표시</small></div>
+   <div id="admRoad"></div>
+   <button type="button" id="admRoadAdd" class="addrow">+ 일정 추가</button>
+  </div>
+
   <button type="button" id="admSave" class="admsave">저장</button>
   <p class="hint" id="admMsg"></p>
  </div>
@@ -487,7 +687,80 @@ var SCHED = [
 ];
 var SCHED_DEFAULT = {};
 SCHED.forEach(function (x) { var el = document.querySelector('[data-s="' + x[0] + '"]'); SCHED_DEFAULT[x[0]] = el ? el.textContent : ''; });
-var SETTINGS = { schedule: {}, notice: '' };
+var SETTINGS = { schedule: {}, notice: '', report: '', roadmap: [] };
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ---- 간단한 마크다운 변환 (HTML은 모두 이스케이프) ---- */
+function mdInline(t) {
+  t = esc(t);
+  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  t = t.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+  return t;
+}
+function md(src) {
+  src = String(src || '').replace(/\r\n?/g, '\n');
+  src = src.replace(/<aside>\s*([\s\S]*?)<\/aside>/g, function (m, inner) { return '\n:::callout\n' + inner.trim() + '\n:::\n'; });
+  src = src.replace(/<\/?(details|summary|span|div|br)[^>]*>/g, '');
+  var L = src.split('\n'), out = [], i = 0, para = [];
+  function flush() { if (para.length) { out.push('<p>' + mdInline(para.join(' ')) + '</p>'); para = []; } }
+  function list(start) {
+    var items = [], ordered = /^\s*\d+[.)]\s/.test(L[start]), base = L[start].match(/^\s*/)[0].length, j = start;
+    while (j < L.length) {
+      var ln = L[j]; if (!ln.trim()) { j++; if (j < L.length && /^\s*([-*+]|\d+[.)])\s/.test(L[j])) continue; break; }
+      var ind = ln.match(/^\s*/)[0].length, m = ln.match(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?(.*)$/);
+      if (m && ind === base && /^\d/.test(m[1]) !== ordered) break;
+      if (m && ind === base) { var chk = m[2] ? (/x/i.test(m[2]) ? '☑ ' : '☐ ') : ''; items.push({ t: chk + m[3], sub: '' }); j++; }
+      else if (ind > base && items.length) { var r = /^\s*([-*+]|\d+[.)])\s/.test(ln) ? list(j) : null; if (r) { items[items.length - 1].sub += r.html; j = r.next; } else { items[items.length - 1].t += ' ' + ln.trim(); j++; } }
+      else break;
+    }
+    var tag = ordered ? 'ol' : 'ul';
+    return { html: '<' + tag + '>' + items.map(function (x) { return '<li>' + mdInline(x.t) + x.sub + '</li>'; }).join('') + '</' + tag + '>', next: j };
+  }
+  while (i < L.length) {
+    var ln = L[i], t = ln.trim(), m;
+    if (!t) { flush(); i++; continue; }
+    if (t === ':::callout') { flush(); var buf = []; i++; while (i < L.length && L[i].trim() !== ':::') { buf.push(L[i]); i++; } i++; out.push('<div class="callout">' + md(buf.join('\n')) + '</div>'); continue; }
+    if (/^```/.test(t)) { flush(); var code = []; i++; while (i < L.length && !/^```/.test(L[i].trim())) { code.push(L[i]); i++; } i++; out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>'); continue; }
+    if ((m = t.match(/^(#{1,4})\s+(.*)$/))) { flush(); var lv = Math.min(4, m[1].length + 1); out.push('<h' + lv + '>' + mdInline(m[2]) + '</h' + lv + '>'); i++; continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flush(); out.push('<hr>'); i++; continue; }
+    if (/^!\[/.test(t)) { i++; continue; }
+    if (/^>/.test(t)) { flush(); var q = []; while (i < L.length && /^\s*>/.test(L[i])) { q.push(L[i].replace(/^\s*>\s?/, '')); i++; } out.push('<blockquote>' + md(q.join('\n')) + '</blockquote>'); continue; }
+    if (/^\|.*\|$/.test(t)) {
+      flush(); var rows = [];
+      while (i < L.length && /^\|.*\|$/.test(L[i].trim())) { rows.push(L[i].trim()); i++; }
+      var cells = function (r) { return r.slice(1, -1).split('|').map(function (c) { return c.trim(); }); };
+      var head = cells(rows[0]), body = rows.slice(1).filter(function (r) { return !/^\|[\s:\-|]+\|$/.test(r); });
+      out.push('<div class="tbl"><table><thead><tr>' + head.map(function (c) { return '<th>' + mdInline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        body.map(function (r) { return '<tr>' + cells(r).map(function (c) { return '<td>' + mdInline(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+      continue;
+    }
+    if (/^\s*([-*+]|\d+[.)])\s/.test(ln)) { flush(); var r = list(i); out.push(r.html); i = r.next; continue; }
+    para.push(t); i++;
+  }
+  flush();
+  return out.join('\n');
+}
+
+/* ---- 향후 사업일정 ---- */
+var ROAD_STATUS = { done: '완료', doing: '진행 중', plan: '예정' };
+function renderRoadmap() {
+  var el = document.getElementById('roadmap'), list = SETTINGS.roadmap || [];
+  if (!list.length) { el.innerHTML = '<p class="empty">워크숍 당일 게시될 예정입니다.</p>'; return; }
+  el.innerHTML = '<ol class="tl">' + list.map(function (x) {
+    var st = ROAD_STATUS[x.status] ? x.status : 'plan';
+    return '<li class="' + st + '"><div class="tl-when">' + esc(x.when) + '</div><div class="tl-card"><div class="tl-top"><b>' + esc(x.title) + '</b><span class="tl-st">' + ROAD_STATUS[st] + '</span></div>' +
+      (x.desc ? '<p>' + esc(x.desc).replace(/\n/g, '<br>') + '</p>' : '') + (x.owner ? '<div class="tl-owner">' + esc(x.owner) + '</div>' : '') + '</div></li>';
+  }).join('') + '</ol>';
+}
+function renderReport() {
+  var el = document.getElementById('reportMd');
+  el.innerHTML = SETTINGS.report ? md(SETTINGS.report) : '<p class="empty">워크숍 당일 게시될 예정입니다.</p>';
+}
+
 function applySettings() {
   SCHED.forEach(function (x) {
     var v = SETTINGS.schedule[x[0]] || SCHED_DEFAULT[x[0]];
@@ -497,53 +770,194 @@ function applySettings() {
   document.querySelectorAll('[data-room-start]').forEach(function (el) { el.textContent = rs; });
   var cn = document.getElementById('cnotice');
   if (SETTINGS.notice) { document.getElementById('cnoticeText').textContent = SETTINGS.notice; cn.hidden = false; } else { cn.hidden = true; }
-  showPasswords();
+  showPasswords(); renderReport(); renderRoadmap();
+}
+function takeSettings(j) {
+  PASSWORDS.teum = (j.passwords && j.passwords.teum) || '';
+  SETTINGS.schedule = j.schedule || {}; SETTINGS.notice = j.notice || '';
+  SETTINGS.report = j.report || ''; SETTINGS.roadmap = Array.isArray(j.roadmap) ? j.roadmap : [];
+  applySettings();
 }
 function loadSettings() {
-  return fetch('/api/settings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-    if (!j || !j.ok) return;
-    PASSWORDS.teum = (j.passwords && j.passwords.teum) || '';
-    SETTINGS.schedule = j.schedule || {}; SETTINGS.notice = j.notice || '';
-    applySettings();
-  }).catch(function () {});
+  return fetch('/api/settings', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) takeSettings(j); }).catch(function () {});
 }
 loadSettings();
+
+/* ---- 스튜디오 투어 사진 ---- */
+var PHOTOS = [];
+function photoUrl(id, size) { return '/api/photo/' + id + '?s=' + size; }
+function renderGallery() {
+  var g = document.getElementById('gallery');
+  document.getElementById('photoCount').textContent = PHOTOS.length ? '사진 ' + PHOTOS.length + '장' : '사진';
+  if (!PHOTOS.length) { g.innerHTML = '<p class="empty">사진이 등록되면 이곳에 표시됩니다.</p>'; return; }
+  g.innerHTML = '';
+  PHOTOS.forEach(function (ph, i) {
+    var f = document.createElement('figure');
+    f.innerHTML = '<button type="button"><img loading="lazy" alt=""></button>' + (ph.caption ? '<figcaption></figcaption>' : '');
+    f.querySelector('img').src = photoUrl(ph.id, 't'); f.querySelector('img').alt = ph.caption || '스튜디오 투어 사진';
+    if (ph.caption) f.querySelector('figcaption').textContent = ph.caption;
+    f.querySelector('button').addEventListener('click', function () { openLb(i); });
+    g.appendChild(f);
+  });
+}
+function loadPhotos() {
+  return fetch('/api/photos', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.ok) { PHOTOS = j.photos || []; renderGallery(); } }).catch(function () {});
+}
+loadPhotos();
+var lbI = 0, lb = document.getElementById('lb');
+function openLb(i) {
+  lbI = (i + PHOTOS.length) % PHOTOS.length; var ph = PHOTOS[lbI];
+  document.getElementById('lbImg').src = photoUrl(ph.id, 'f'); document.getElementById('lbImg').alt = ph.caption || '';
+  document.getElementById('lbCap').textContent = (lbI + 1) + ' / ' + PHOTOS.length + (ph.caption ? '  ·  ' + ph.caption : '');
+  lb.hidden = false;
+}
+document.getElementById('lbClose').addEventListener('click', function () { lb.hidden = true; });
+document.getElementById('lbPrev').addEventListener('click', function () { openLb(lbI - 1); });
+document.getElementById('lbNext').addEventListener('click', function () { openLb(lbI + 1); });
+lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = true; });
+(function () { var x0 = null; lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) openLb(lbI + (dx < 0 ? 1 : -1)); x0 = null; }); })();
+
+/* ---- 관리자 ---- */
 (function () {
   var adm = document.getElementById('adm'), box = document.getElementById('admSched'), msg = document.getElementById('admMsg');
+  var saveBtn = document.getElementById('admSave');
+  function pin() { return document.getElementById('admPin').value.trim(); }
+  function say(t, err) { msg.textContent = t; msg.className = 'hint' + (err ? ' err' : ''); }
   SCHED.forEach(function (x) {
     var l = document.createElement('label'); l.className = 'af'; l.textContent = x[1];
     var i = document.createElement('input'); i.type = 'text'; i.id = 'sch_' + x[0]; i.placeholder = SCHED_DEFAULT[x[0]];
     l.appendChild(i); box.appendChild(l);
   });
+  /* 탭 */
+  var tabs = adm.querySelectorAll('[data-tab]');
+  function showTab(name) {
+    tabs.forEach(function (t) { t.className = t.getAttribute('data-tab') === name ? 'on' : ''; });
+    adm.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== name; });
+    saveBtn.hidden = name === 'photos'; say('');
+    if (name === 'photos') loadAdminPhotos();
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); }); });
+  /* 향후 일정 편집 */
+  var road = document.getElementById('admRoad');
+  function roadRow(x) {
+    x = x || {};
+    var d = document.createElement('div'); d.className = 'rrow';
+    d.innerHTML = '<div class="rr2"><input class="r-when" placeholder="시기 (예: 12월 3주)"><select class="r-st"><option value="plan">예정</option><option value="doing">진행 중</option><option value="done">완료</option></select></div>' +
+      '<input class="r-title" placeholder="일정명"><textarea class="r-desc" rows="2" placeholder="세부 내용 (선택)"></textarea><input class="r-owner" placeholder="담당 (선택)">' +
+      '<div class="rbtn"><button type="button" data-a="up">위로</button><button type="button" data-a="down">아래로</button><button type="button" data-a="del">삭제</button></div>';
+    d.querySelector('.r-when').value = x.when || ''; d.querySelector('.r-st').value = x.status || 'plan';
+    d.querySelector('.r-title').value = x.title || ''; d.querySelector('.r-desc').value = x.desc || ''; d.querySelector('.r-owner').value = x.owner || '';
+    d.querySelector('.rbtn').addEventListener('click', function (e) {
+      var a = e.target.getAttribute('data-a'); if (!a) return;
+      if (a === 'del') d.remove(); if (a === 'up' && d.previousElementSibling) road.insertBefore(d, d.previousElementSibling);
+      if (a === 'down' && d.nextElementSibling) road.insertBefore(d.nextElementSibling, d);
+    });
+    road.appendChild(d);
+  }
+  document.getElementById('admRoadAdd').addEventListener('click', function () { roadRow(); });
+  function readRoad() {
+    return Array.prototype.map.call(road.querySelectorAll('.rrow'), function (d) {
+      return { when: d.querySelector('.r-when').value.trim(), status: d.querySelector('.r-st').value, title: d.querySelector('.r-title').value.trim(), desc: d.querySelector('.r-desc').value.trim(), owner: d.querySelector('.r-owner').value.trim() };
+    }).filter(function (x) { return x.title || x.when; });
+  }
+  /* MD 파일 */
+  document.getElementById('admMdFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function () { document.getElementById('admReport').value = String(r.result || ''); say('파일을 불러왔습니다. 내용을 확인한 뒤 저장해 주시기 바랍니다.'); }; r.readAsText(f, 'utf-8');
+  });
   function open() {
     SCHED.forEach(function (x) { document.getElementById('sch_' + x[0]).value = SETTINGS.schedule[x[0]] || SCHED_DEFAULT[x[0]]; });
     document.getElementById('admTeum').value = PASSWORDS.teum || '';
     document.getElementById('admNotice').value = SETTINGS.notice || '';
-    msg.textContent = ''; adm.hidden = false;
+    document.getElementById('admReport').value = SETTINGS.report || '';
+    road.innerHTML = ''; (SETTINGS.roadmap || []).forEach(roadRow); if (!SETTINGS.roadmap.length) roadRow();
+    showTab('basic'); adm.hidden = false;
   }
   function close() { adm.hidden = true; }
   document.getElementById('admOpen').addEventListener('click', open);
   document.getElementById('admClose').addEventListener('click', close);
   adm.addEventListener('click', function (e) { if (e.target === adm) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !adm.hidden) close(); });
-  document.getElementById('admSave').addEventListener('click', function () {
-    var pin = document.getElementById('admPin').value.trim();
-    if (!pin) { msg.textContent = '관리자 PIN을 입력하시기 바랍니다.'; msg.className = 'hint err'; return; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!lb.hidden) lb.hidden = true; else if (!adm.hidden) close(); } });
+  saveBtn.addEventListener('click', function () {
+    if (!pin()) return say('관리자 PIN을 입력하시기 바랍니다.', true);
     var sched = {};
     SCHED.forEach(function (x) { var v = document.getElementById('sch_' + x[0]).value.trim(); sched[x[0]] = (v === SCHED_DEFAULT[x[0]]) ? '' : v; });
-    var body = { pin: pin, teum: document.getElementById('admTeum').value.trim(), notice: document.getElementById('admNotice').value.trim(), schedule: sched };
-    var btn = this; btn.disabled = true;
+    var body = { pin: pin(), teum: document.getElementById('admTeum').value.trim(), notice: document.getElementById('admNotice').value.trim(), schedule: sched,
+      report: document.getElementById('admReport').value, roadmap: readRoad() };
+    saveBtn.disabled = true;
     fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok) {
-          PASSWORDS.teum = (j.passwords && j.passwords.teum) || ''; SETTINGS.schedule = j.schedule || {}; SETTINGS.notice = j.notice || '';
-          applySettings(); msg.textContent = '저장되었습니다. 모든 참가자 화면에 반영됩니다.'; msg.className = 'hint';
-        } else { msg.textContent = (j && j.error) || '저장하지 못했습니다.'; msg.className = 'hint err'; }
-      })
-      .catch(function () { msg.textContent = '저장하지 못했습니다. 네트워크를 확인하시기 바랍니다.'; msg.className = 'hint err'; })
-      .then(function () { btn.disabled = false; });
+      .then(function (j) { if (j && j.ok) { takeSettings(j); say('저장되었습니다. 모든 참가자 화면에 반영됩니다.'); } else say((j && j.error) || '저장하지 못했습니다.', true); })
+      .catch(function () { say('저장하지 못했습니다. 네트워크를 확인하시기 바랍니다.', true); })
+      .then(function () { saveBtn.disabled = false; });
   });
+
+  /* 사진 관리 */
+  var pend = [], pendBox = document.getElementById('admPending'), upBtn = document.getElementById('admUpload'), listBox = document.getElementById('admPhotos');
+  function shrink(file, max, q) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q).split(',')[1]);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('이미지를 읽지 못했습니다.')); };
+      img.src = url;
+    });
+  }
+  document.getElementById('admPhotoFiles').addEventListener('change', function () {
+    Array.prototype.forEach.call(this.files || [], function (f) {
+      var d = document.createElement('div'); d.className = 'prow';
+      var u = URL.createObjectURL(f);
+      d.innerHTML = '<img alt=""><textarea rows="2" placeholder="사진 설명 (선택)"></textarea><button type="button" class="pdel" aria-label="목록에서 빼기">✕</button><span class="pst"></span>';
+      d.querySelector('img').src = u;
+      var item = { file: f, el: d };
+      d.querySelector('.pdel').addEventListener('click', function () { pend = pend.filter(function (x) { return x !== item; }); d.remove(); upBtn.hidden = !pend.length; });
+      pend.push(item); pendBox.appendChild(d);
+    });
+    this.value = ''; upBtn.hidden = !pend.length;
+  });
+  upBtn.addEventListener('click', function () {
+    if (!pin()) return say('관리자 PIN을 입력하시기 바랍니다.', true);
+    upBtn.disabled = true; var done = 0, fail = 0, list = pend.slice();
+    (function next() {
+      if (!list.length) {
+        upBtn.disabled = false; upBtn.hidden = !pend.length;
+        say(done + '장 올렸습니다.' + (fail ? ' ' + fail + '장은 실패했습니다.' : ''), !!fail); loadPhotos(); loadAdminPhotos(); return;
+      }
+      var it = list.shift(), st = it.el.querySelector('.pst'); st.textContent = '올리는 중…';
+      Promise.all([shrink(it.file, 1600, 0.82), shrink(it.file, 600, 0.75)]).then(function (b) {
+        return fetch('/api/photos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin: pin(), caption: it.el.querySelector('textarea').value.trim(), full: b[0], thumb: b[1] }) });
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) { done++; pend = pend.filter(function (x) { return x !== it; }); it.el.remove(); }
+        else { fail++; st.textContent = (j && j.error) || '실패'; }
+      }).catch(function (e) { fail++; st.textContent = '실패'; }).then(next);
+    })();
+  });
+  function loadAdminPhotos() {
+    fetch('/api/photos', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var ps = (j && j.photos) || []; listBox.innerHTML = ps.length ? '' : '<p class="hint">아직 올린 사진이 없습니다.</p>';
+      ps.forEach(function (ph) {
+        var d = document.createElement('div'); d.className = 'prow';
+        d.innerHTML = '<img alt=""><textarea rows="2" placeholder="사진 설명"></textarea><div class="pbtn"><button type="button" data-a="save">설명 저장</button><button type="button" data-a="del">삭제</button></div><span class="pst"></span>';
+        d.querySelector('img').src = photoUrl(ph.id, 't'); d.querySelector('textarea').value = ph.caption || '';
+        d.querySelector('.pbtn').addEventListener('click', function (e) {
+          var a = e.target.getAttribute('data-a'); if (!a) return; if (!pin()) return say('관리자 PIN을 입력하시기 바랍니다.', true);
+          var st = d.querySelector('.pst');
+          if (a === 'del' && e.target.getAttribute('data-sure') !== '1') { e.target.setAttribute('data-sure', '1'); e.target.textContent = '한 번 더 누르면 삭제'; return; }
+          var body = a === 'del' ? { pin: pin(), id: ph.id, del: true } : { pin: pin(), id: ph.id, caption: d.querySelector('textarea').value.trim() };
+          fetch('/api/photos/update', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+            .then(function (r) { return r.json(); }).then(function (j2) {
+              if (j2 && j2.ok) { if (a === 'del') d.remove(); else st.textContent = '저장됨'; loadPhotos(); } else st.textContent = (j2 && j2.error) || '실패';
+            }).catch(function () { st.textContent = '실패'; });
+        });
+        listBox.appendChild(d);
+      });
+    }).catch(function () { listBox.innerHTML = '<p class="hint err">사진 목록을 불러오지 못했습니다.</p>'; });
+  }
 })();
 (function () {
   var track = document.getElementById('track');
